@@ -485,6 +485,9 @@ html:fullscreen .pBar{opacity:0;transition:opacity .3s;} html:fullscreen .pBar:h
 .pal .res button span{color:var(--muted);margin-left:auto;font-size:11.5px;}
 .palBack{position:fixed;inset:0;z-index:79;display:none;background:rgba(0,0,0,.35);}
 .palBack.open{display:block;}
+/* the big banner name gives way on narrower windows, so it never runs over the back button or the page name */
+@media(min-width:761px) and (max-width:1500px){.bnMark{font-size:26px;letter-spacing:.24em;padding-left:.24em;}}
+@media(min-width:761px) and (max-width:1280px){.bnMark{display:none;}.banner{grid-template-columns:1fr auto;}}
 @media(max-width:1100px){.chartGrid,.split{grid-template-columns:1fr;}.setGrid{grid-template-columns:1fr;}.setNav{position:static;flex-direction:row;flex-wrap:wrap;}}
 @media(max-width:760px){
   .app{grid-template-columns:1fr;}
@@ -6255,7 +6258,9 @@ const Nav = {
 		if (y != null) window.scrollTo(0, y);
 		const cap = $('#backCap');
 		if (cap) {
-			const prev = this.pos > 0 ? this.stack[this.pos - 1] : '';
+			let prev = this.pos > 0 ? this.stack[this.pos - 1] : '';
+			// no "Back to Overview" while already on the Overview
+			if (prev && navTitle(prev) === navTitle(location.hash || '#/')) prev = '';
 			cap.classList.toggle('on', !!prev);
 			$('#backLbl').textContent = prev ? navTitle(prev) : '';
 			cap.title = prev ? 'Back to ' + navTitle(prev) + ' (Alt+Left)' : 'Back';
