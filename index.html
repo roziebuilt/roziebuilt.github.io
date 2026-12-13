@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Robert Rosado · Power Apps portfolio</title>
+<meta name="claude:search" content="Power Apps and Microsoft 365 developer portfolio: operations dashboard, staffing hub, inspection and audit toolkit, with a live sample app">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f5f6f8;--card:#ffffff;--line:#e1e4e8;--ink:#1b1d21;--ink2:#4a5160;--ink3:#6b7280;
+  --accent:#0f6cbd;--accentInk:#ffffff;--accentSoft:#e8f1fb;--ok:#107c41;--warn:#b45309;--bad:#c4314b;
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#121316;--bg2:#1a1c20;--card:#1f2126;--line:#30343b;--ink:#eef0f3;--ink2:#b6bcc6;--ink3:#8c93a0;--accent:#4ea1f3;--accentInk:#0b1220;--accentSoft:#1b2a3d;--ok:#4cc38a;--warn:#f0a84b;--bad:#f0708a;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#121316;--bg2:#1a1c20;--card:#1f2126;--line:#30343b;--ink:#eef0f3;--ink2:#b6bcc6;--ink3:#8c93a0;--accent:#4ea1f3;--accentInk:#0b1220;--accentSoft:#1b2a3d;--ok:#4cc38a;--warn:#f0a84b;--bad:#f0708a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:600}
+.mark .dot{width:28px;height:28px;border-radius:7px;background:var(--accent);color:var(--accentInk);display:grid;place-items:center;font-size:13px;font-weight:700}
+nav.top a{color:var(--ink2);text-decoration:none;margin-left:20px;font-size:15px}
+nav.top a:hover{color:var(--ink)}
+.hero{padding:56px 0 40px}
+.hero .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,4.2vw,48px);line-height:1.1;margin:0 0 16px;letter-spacing:-.01em}
+.lede{font-size:19px;color:var(--ink2);margin:0 0 24px;max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent}
+.btn.primary{background:var(--accent);color:var(--accentInk)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:var(--card)}
+.btn.ghost:hover{border-color:var(--ink3)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--ink2)}
+.shot{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(15,23,42,.08)}
+.shot svg{display:block;width:100%;height:auto;border-radius:6px}
+.cap{font-size:13px;color:var(--ink3);margin:10px 4px 0}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 32px;max-width:44em}
+.case{display:grid;grid-template-columns:280px 1fr;gap:40px;padding:32px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:8px}
+.case h3{font-size:21px;margin:0 0 6px;line-height:1.25}
+.case .kind{color:var(--ink3);font-size:14px;margin:0 0 14px}
+.case .stack{display:flex;flex-wrap:wrap;gap:6px}
+.case dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:10px 20px}
+.case dt{font-weight:600;color:var(--ink)}
+.case dd{margin:0;color:var(--ink2)}
+.case ul{margin:0;padding-left:18px}
+.case li{margin:2px 0}
+.status{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--accentSoft);color:var(--accent);margin-left:8px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card h3{font-size:17px;margin:0 0 8px}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+.demo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.demo iframe{display:block;width:100%;height:720px;border:0;background:#fff}
+.demo .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2);background:var(--card)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);font-size:14px}
+@media (max-width:860px){
+  .hero .grid,.case{grid-template-columns:1fr;gap:24px}
+  .cols{grid-template-columns:1fr}
+  nav.top{display:none}
+  .case dl{grid-template-columns:1fr;gap:2px}
+  .case dd{margin-bottom:10px}
+  .demo iframe{height:560px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="mark"><span class="dot">RR</span>Robert Rosado</div>
+  <nav class="top"><a href="#work">Work</a><a href="#sample">Live sample</a><a href="#how">How I work</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap grid">
+  <div>
+    <h1>Power Apps and Microsoft 365 tools that teams actually use</h1>
+    <p class="lede">I build dashboards, trackers and approval workflows on Power Apps, Dataverse, SharePoint and Power Automate. Each one replaces a spreadsheet or an email chain with a single live picture of the work.</p>
+    <div class="btns">
+      <a class="btn primary" href="demo.html" target="_blank" rel="noopener">Open the live sample</a>
+      <a class="btn ghost" href="demo.html#/briefings" target="_blank" rel="noopener">Try an AI briefing</a>
+    </div>
+    <div class="tags">
+      <span class="tag">Power Apps (canvas and model-driven)</span><span class="tag">Dataverse</span><span class="tag">SharePoint lists</span><span class="tag">Power Automate</span><span class="tag">Teams and Outlook</span><span class="tag">HTML and JavaScript</span>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <div class="shot" aria-label="Illustration of the Ops Center overview screen">
+      <svg viewBox="0 0 640 420" role="img" aria-labelledby="heroT">
+        <title id="heroT">Ops Center overview: status tiles, a seven-day trend and a site list</title>
+        <rect width="640" height="420" fill="#ffffff"/>
+        <rect width="132" height="420" fill="#f3f5f8"/>
+        <rect x="16" y="18" width="22" height="22" rx="5" fill="#0f6cbd"/>
+        <rect x="46" y="24" width="64" height="10" rx="3" fill="#1b1d21"/>
+        <g fill="#c9ced6"><rect x="16" y="66" width="96" height="9" rx="3"/><rect x="16" y="92" width="80" height="9" rx="3"/><rect x="16" y="118" width="88" height="9" rx="3"/><rect x="16" y="144" width="70" height="9" rx="3"/><rect x="16" y="170" width="84" height="9" rx="3"/><rect x="16" y="196" width="76" height="9" rx="3"/></g>
+        <rect x="10" y="60" width="112" height="21" rx="5" fill="#e8f1fb"/><rect x="16" y="66" width="96" height="9" rx="3" fill="#0f6cbd"/>
+        <rect x="152" y="22" width="150" height="14" rx="4" fill="#1b1d21"/>
+        <rect x="152" y="42" width="210" height="8" rx="3" fill="#9aa1ad"/>
+        <g font-family="Segoe UI,system-ui,sans-serif">
+          <g><rect x="152" y="68" width="110" height="74" rx="8" fill="#ffffff" stroke="#e1e4e8"/><text x="166" y="92" font-size="11" fill="#6b7280">Ready</text><text x="166" y="124" font-size="26" font-weight="600" fill="#1b1d21">78%</text></g>
+          <g><rect x="272" y="68" width="110" height="74" rx="8" fill="#ffffff" stroke="#e1e4e8"/><text x="286" y="92" font-size="11" fill="#6b7280">Down</text><text x="286" y="124" font-size="26" font-weight="600" fill="#1b1d21">14</text></g>
+          <g><rect x="392" y="68" width="110" height="74" rx="8" fill="#ffffff" stroke="#e1e4e8"/><text x="406" y="92" font-size="11" fill="#6b7280">Waiting on parts</text><text x="406" y="124" font-size="26" font-weight="600" fill="#1b1d21">6</text></g>
+          <g><rect x="512" y="68" width="110" height="74" rx="8" fill="#ffffff" stroke="#e1e4e8"/><text x="526" y="92" font-size="11" fill="#6b7280">Open actions</text><text x="526" y="124" font-size="26" font-weight="600" fill="#1b1d21">9</text></g>
+          <rect x="152" y="156" width="290" height="246" rx="8" fill="#ffffff" stroke="#e1e4e8"/>
+          <text x="166" y="180" font-size="12" font-weight="600" fill="#1b1d21">Ready rate, last 7 days</text>
+          <g stroke="#eef0f3"><line x1="170" y1="220" x2="426" y2="220"/><line x1="170" y1="270" x2="426" y2="270"/><line x1="170" y1="320" x2="426" y2="320"/><line x1="170" y1="370" x2="426" y2="370"/></g>
+          <line x1="170" y1="250" x2="426" y2="250" stroke="#9aa1ad" stroke-dasharray="4 4"/>
+          <text x="400" y="244" font-size="10" fill="#6b7280">Goal</text>
+          <polyline points="178,300 216,286 254,292 292,270 330,262 368,248 406,236" fill="none" stroke="#0f6cbd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="406" cy="236" r="5" fill="#0f6cbd"/>
+          <rect x="456" y="156" width="166" height="246" rx="8" fill="#ffffff" stroke="#e1e4e8"/>
+          <text x="470" y="180" font-size="12" font-weight="600" fill="#1b1d21">By site</text>
+          <g font-size="11" fill="#4a5160">
+            <text x="470" y="212">North</text><rect x="530" y="203" width="78" height="10" rx="3" fill="#eef0f3"/><rect x="530" y="203" width="66" height="10" rx="3" fill="#107c41"/>
+            <text x="470" y="244">Harbor</text><rect x="530" y="235" width="78" height="10" rx="3" fill="#eef0f3"/><rect x="530" y="235" width="61" height="10" rx="3" fill="#107c41"/>
+            <text x="470" y="276">Valley</text><rect x="530" y="267" width="78" height="10" rx="3" fill="#eef0f3"/><rect x="530" y="267" width="44" height="10" rx="3" fill="#b45309"/>
+            <text x="470" y="308">Ridge</text><rect x="530" y="299" width="78" height="10" rx="3" fill="#eef0f3"/><rect x="530" y="299" width="63" height="10" rx="3" fill="#107c41"/>
+          </g>
+          <rect x="470" y="336" width="138" height="48" rx="6" fill="#fdf3e7"/>
+          <text x="480" y="356" font-size="11" font-weight="600" fill="#8a4508">Valley is below goal</text>
+          <text x="480" y="372" font-size="10" fill="#8a4508">4 waiting on parts</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption class="cap">An illustration of the Ops Center overview. All figures are made up.</figcaption>
+  </figure>
+</div></div>
+
+<section id="work"><div class="wrap">
+  <h2>Case studies</h2>
+  <p class="sub">These started as in-house tools for operations, staffing and compliance teams I've worked with. They're shown here as generic versions with sample data, so nothing private leaves the building.</p>
+
+  <article class="case">
+    <div>
+      <h3>Operations status board</h3>
+      <p class="kind">Dashboard for a team that runs equipment across several sites</p>
+      <div class="stack"><span class="tag">Dataverse</span><span class="tag">Model-driven app</span><span class="tag">HTML and JavaScript</span></div>
+    </div>
+    <dl>
+      <dt>Problem</dt><dd>Leaders pieced together equipment status from spreadsheets and daily emails, so the picture was always a few hours old and nobody trusted the same number.</dd>
+      <dt>What I built</dt><dd><ul>
+        <li>An overview with status tiles, a goal line and a breakdown by site and region.</li>
+        <li>Status history for every item, trend charts, a weekly scoreboard and a heat map.</li>
+        <li>Action items, custom metrics, one-click reports and a full-screen briefing mode.</li>
+        <li>Weekly, monthly, quarterly, semi-annual and annual summary briefings that print or save to PDF for meetings. A built-in writer drafts them from the numbers, and they can be connected to the client's own AI (Azure OpenAI or a Copilot agent through Power Automate) so the key never sits in the page.</li>
+        <li>An "Ask" box that answers plain-English questions like "what's down at Valley" without sending data anywhere.</li>
+        <li>Runs as a single file or inside Power Apps on seven Dataverse tables, with a setup guide.</li>
+      </ul></dd>
+      <dt>Result</dt><dd>One live board replaced the manual roll-up, and the same file works with or without a Dataverse license. Backed by 208 automated tests. <a href="demo.html" target="_blank" rel="noopener">Try the sample.</a></dd>
+    </dl>
+  </article>
+
+  <article class="case">
+    <div>
+      <h3>Team staffing hub <span class="status">In progress</span></h3>
+      <p class="kind">Who's on hand, who's away and what needs a supervisor today</p>
+      <div class="stack"><span class="tag">HTML and JavaScript</span><span class="tag">Outlook</span><span class="tag">Microsoft 365</span></div>
+    </div>
+    <dl>
+      <dt>Problem</dt><dd>Supervisors tracked headcount, leave and roster changes in separate sheets and inboxes, and reminders depended on someone remembering.</dd>
+      <dt>What I'm building</dt><dd><ul>
+        <li>A staffing dashboard by team, with leave and availability in one place.</li>
+        <li>Outlook hooks for reminders and for alerts when a key sender or subject comes in.</li>
+        <li>Hosted as a web app the whole team opens in a browser, no install.</li>
+      </ul></dd>
+      <dt>Result</dt><dd>The first version is in build, on the same design system as the operations board.</dd>
+    </dl>
+  </article>
+
+  <article class="case">
+    <div>
+      <h3>Inspection and audit toolkit</h3>
+      <p class="kind">Turning written compliance rules into repeatable checklists</p>
+      <div class="stack"><span class="tag">OneNote</span><span class="tag">Teams</span><span class="tag">HTML and JavaScript</span><span class="tag">AI assistants</span></div>
+    </div>
+    <dl>
+      <dt>Problem</dt><dd>Audits leaned on paper binders and on each inspector's memory, so results varied by person and trends were hard to see.</dd>
+      <dt>What I built</dt><dd><ul>
+        <li>An electronic binder system in OneNote, with 39 program binders digitized and a shared template.</li>
+        <li>Audit sampling worksheets that make inspectors work through the required steps in order.</li>
+        <li>A leave and inspection tracker that runs in any browser and keeps its data locally.</li>
+        <li>A Teams hub shared across several sites, plus AI assistants that screen records and draft trend reports.</li>
+      </ul></dd>
+      <dt>Result</dt><dd>Audits follow the same structure every time, and every program's records live in one searchable place.</dd>
+    </dl>
+  </article>
+</div></section>
+
+<section id="sample"><div class="wrap">
+  <h2>Live sample</h2>
+  <p class="sub">The operations board with a made-up delivery company loaded. Click around: the tiles, the site list, the Ask box and the Briefings page all work. Open Briefings, pick a period and press Print or save as PDF to see the meeting handout. Nothing you do here is saved or sent.</p>
+  <div class="demo">
+    <div class="bar"><span>Ops Center · Ridgeline Delivery (sample data)</span><span><a href="demo.html#/briefings" target="_blank" rel="noopener">Open Briefings</a> · <a href="demo.html" target="_blank" rel="noopener">Open full screen</a></span></div>
+    <iframe src="demo.html" title="Ops Center live sample" loading="lazy"></iframe>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How I work</h2>
+  <p class="sub">Small, clear scopes with a working version early, so you see progress before you've spent much.</p>
+  <div class="cols">
+    <div class="card"><h3>A short call first</h3><p>We agree on the screens, the data and what "done" means before I build anything.</p></div>
+    <div class="card"><h3>A working version early</h3><p>You get something to click within the first milestone, and one round of changes is built in.</p></div>
+    <div class="card"><h3>You own it at handover</h3><p>On final payment the app, flows and data are yours, with a plain-English guide so your team can run it.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Robert Rosado · Power Apps developer on Upwork. All samples on this page use made-up data.</div></footer>
+</body>
+</html>
