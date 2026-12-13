@@ -2,9 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Robert Rosado · Power Apps portfolio</title>
-<meta name="claude:search" content="Power Apps and Microsoft 365 developer portfolio: operations dashboard, staffing hub, inspection and audit toolkit, with a live sample app">
+<title>Rozie Built · Power Apps and Microsoft 365 apps for teams</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rozie Built makes Power Apps, Power Automate and SharePoint tools that replace spreadsheets and email chains: live dashboards, trackers, approvals and summary reports that print to PDF. By Robert &quot;Rozie&quot; Rosado.">
+<meta name="author" content="Robert Rosado">
+<link rel="canonical" href="https://roziebuilt.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rozie Built">
+<meta property="og:title" content="Rozie Built · Power Apps and Microsoft 365 apps for teams">
+<meta property="og:description" content="Live dashboards, trackers, approvals and PDF-ready summary reports built on Power Apps, Dataverse, SharePoint and Power Automate.">
+<meta property="og:url" content="https://roziebuilt.com/">
+<meta name="theme-color" content="#0f6cbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6cbd'/%3E%3Crect x='7' y='17' width='5' height='8' rx='1.5' fill='%23fff'/%3E%3Crect x='13.5' y='12' width='5' height='13' rx='1.5' fill='%23fff'/%3E%3Crect x='20' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#ffffff;--bg2:#f5f6f8;--card:#ffffff;--line:#e1e4e8;--ink:#1b1d21;--ink2:#4a5160;--ink3:#6b7280;
@@ -23,8 +32,23 @@ a{color:var(--accent)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 header.top{border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.mark{display:flex;align-items:center;gap:10px;font-weight:600}
-.mark .dot{width:28px;height:28px;border-radius:7px;background:var(--accent);color:var(--accentInk);display:grid;place-items:center;font-size:13px;font-weight:700}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.mark svg{width:30px;height:30px;flex:none}
+.mark b{color:var(--accent);font-weight:700}
+.kicker{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 12px;letter-spacing:.01em}
+nav.top a.cta{color:var(--accentInk);background:var(--accent);padding:7px 14px;border-radius:6px;font-weight:600}
+nav.top a.cta:hover{color:var(--accentInk);filter:brightness(1.08)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.svc .card h3{display:flex;align-items:center;gap:8px}
+.svc .card .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--accentSoft);color:var(--accent);font-size:13px;font-weight:700}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+.about p{color:var(--ink2);margin:0 0 14px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink2);font-size:15px}
+.facts b{color:var(--ink);display:block;font-size:16px}
+.contact{background:var(--accentSoft);border:1px solid var(--line);border-radius:14px;padding:36px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.contact p{color:var(--ink2);margin:0}
+.casecta{margin-top:4px;font-weight:600;grid-column:2}
 nav.top a{color:var(--ink2);text-decoration:none;margin-left:20px;font-size:15px}
 nav.top a:hover{color:var(--ink)}
 .hero{padding:56px 0 40px}
@@ -66,27 +90,30 @@ h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2;mar
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);font-size:14px}
 @media (max-width:860px){
   .hero .grid,.case{grid-template-columns:1fr;gap:24px}
-  .cols{grid-template-columns:1fr}
+  .cols,.about,.contact{grid-template-columns:1fr}
   nav.top{display:none}
   .case dl{grid-template-columns:1fr;gap:2px}
   .case dd{margin-bottom:10px}
+  .casecta{grid-column:auto}
+  .contact{padding:24px}
   .demo iframe{height:560px}
 }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="mark"><span class="dot">RR</span>Robert Rosado</div>
-  <nav class="top"><a href="#work">Work</a><a href="#sample">Live sample</a><a href="#how">How I work</a></nav>
+<header class="top" id="top"><div class="wrap">
+  <a class="mark" href="#top" aria-label="Rozie Built home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><rect x="7" y="17" width="5" height="8" rx="1.5" fill="var(--accentInk)"/><rect x="13.5" y="12" width="5" height="13" rx="1.5" fill="var(--accentInk)"/><rect x="20" y="7" width="5" height="18" rx="1.5" fill="var(--accentInk)"/></svg><span>Rozie <b>Built</b></span></a>
+  <nav class="top"><a href="#services">Services</a><a href="#work">Work</a><a href="#sample">Live sample</a><a href="#about">About</a><a class="cta" href="#contact">Start a project</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap grid">
   <div>
-    <h1>Power Apps and Microsoft 365 tools that teams actually use</h1>
-    <p class="lede">I build dashboards, trackers and approval workflows on Power Apps, Dataverse, SharePoint and Power Automate. Each one replaces a spreadsheet or an email chain with a single live picture of the work.</p>
+    <p class="kicker">Rozie Built · by Robert “Rozie” Rosado, Power Platform Developer</p>
+    <h1>Power Apps and Microsoft 365 tools your team will actually use</h1>
+    <p class="lede">I turn the spreadsheets, email chains and manual roll-ups your team fights with into one live app: dashboards, trackers, approvals, and summary reports that print to PDF for your next meeting.</p>
     <div class="btns">
-      <a class="btn primary" href="demo.html" target="_blank" rel="noopener">Open the live sample</a>
-      <a class="btn ghost" href="demo.html#/briefings" target="_blank" rel="noopener">Try an AI briefing</a>
+      <a class="btn primary" href="#contact">Start your project</a>
+      <a class="btn ghost" href="demo.html" target="_blank" rel="noopener">Try the live sample</a>
     </div>
     <div class="tags">
       <span class="tag">Power Apps (canvas and model-driven)</span><span class="tag">Dataverse</span><span class="tag">SharePoint lists</span><span class="tag">Power Automate</span><span class="tag">Teams and Outlook</span><span class="tag">HTML and JavaScript</span>
@@ -134,6 +161,18 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);fo
   </figure>
 </div></div>
 
+<section id="services"><div class="wrap">
+  <h2>What I build</h2>
+  <p class="sub">For small and mid-size teams already on Microsoft 365 who want their data in one place without buying another system.</p>
+  <div class="svc">
+    <div class="card"><h3><span class="n">1</span>Dashboards and trackers</h3><p>Canvas or model-driven Power Apps that show status, goals and trends at a glance, with filters by site, team or type.</p></div>
+    <div class="card"><h3><span class="n">2</span>Approvals and alerts</h3><p>Power Automate flows that route requests, send reminders and post to Teams or Outlook when something needs attention.</p></div>
+    <div class="card"><h3><span class="n">3</span>Reports that write themselves</h3><p>Weekly to annual summary briefings that print to PDF, written from your numbers and ready to connect to your own Copilot or Azure OpenAI.</p></div>
+    <div class="card"><h3><span class="n">4</span>SharePoint and Dataverse setup</h3><p>Lists, tables and permissions laid out so the app stays fast and the data stays clean as you grow.</p></div>
+    <div class="card"><h3><span class="n">5</span>Fixes and tune-ups</h3><p>A broken flow, a slow app or a formula nobody understands anymore. I find the cause and fix it, and explain it in plain English.</p></div>
+  </div>
+</div></section>
+
 <section id="work"><div class="wrap">
   <h2>Case studies</h2>
   <p class="sub">These started as in-house tools for operations, staffing and compliance teams I've worked with. They're shown here as generic versions with sample data, so nothing private leaves the building.</p>
@@ -156,6 +195,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);fo
       </ul></dd>
       <dt>Result</dt><dd>One live board replaced the manual roll-up, and the same file works with or without a Dataverse license. Backed by 208 automated tests. <a href="demo.html" target="_blank" rel="noopener">Try the sample.</a></dd>
     </dl>
+    <p class="casecta"><a href="#contact">Want one like this for your team? Start a project.</a></p>
   </article>
 
   <article class="case">
@@ -205,7 +245,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);fo
 
 <section id="how"><div class="wrap">
   <h2>How I work</h2>
-  <p class="sub">Small, clear scopes with a working version early, so you see progress before you've spent much.</p>
+  <p class="sub">Small, clear scopes and a working version early, so you see progress before you've spent much.</p>
   <div class="cols">
     <div class="card"><h3>A short call first</h3><p>We agree on the screens, the data and what "done" means before I build anything.</p></div>
     <div class="card"><h3>A working version early</h3><p>You get something to click within the first milestone, and one round of changes is built in.</p></div>
@@ -213,6 +253,33 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);fo
   </div>
 </div></section>
 
-<footer><div class="wrap">Robert Rosado · Power Apps developer on Upwork. All samples on this page use made-up data.</div></footer>
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>The person behind Rozie Built</h2>
+    <p>I'm Robert “Rozie” Rosado. I've spent nearly 20 years in aviation maintenance and quality assurance, where a status board has to be right because people make real decisions from it.</p>
+    <p>Rozie Built brings that standard to your business: one number everyone trusts, the history behind it, settings you can change without calling me, and a guide your team can actually follow.</p>
+  </div>
+  <ul class="facts">
+    <li><b>Power Platform focus</b>Power Apps, Dataverse, SharePoint, Power Automate, Teams and Outlook.</li>
+    <li><b>Quality first</b>Tested builds, a setup guide and a plain-English handover.</li>
+    <li><b>English and Spanish</b>Clear updates in either language, Pacific time.</li>
+  </ul>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2>Have a spreadsheet that should be an app?</h2>
+      <p>Tell me what your team tracks today and what you wish you could see. I'll reply with a short plan, a timeline and a fixed price for the first milestone.</p>
+    </div>
+    <div class="btns">
+      <!-- Paste your Upwork profile link in place of https://www.upwork.com/ below -->
+      <a class="btn primary" href="https://www.upwork.com/" target="_blank" rel="noopener">Hire me on Upwork</a>
+      <a class="btn ghost" href="demo.html" target="_blank" rel="noopener">Try the live sample</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Rozie Built · Robert “Rozie” Rosado, Power Platform Developer · roziebuilt.com<br>All samples on this page use made-up data.</div></footer>
 </body>
 </html>

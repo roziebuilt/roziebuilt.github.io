@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Ops Center sample</title>
-<meta name="claude:search" content="Live sample of the Ops Center operations dashboard with weekly to annual briefings, on made-up delivery company data">
+<title>Ops Center live sample · Rozie Built</title>
+<meta name="description" content="Live sample of an operations dashboard with summary briefings, built by Rozie Built. All data is made up.">
+<meta name="robots" content="noindex">
 <script>
 /* Applies this browser's look before the first paint, so the page never flashes the wrong theme. */
 (function () {
@@ -185,6 +186,7 @@ html.light .card{box-shadow:var(--spec),var(--shadow1);}
 .nav button:hover{color:var(--text);background:var(--fill);}
 .nav button.on{border-color:color-mix(in srgb,var(--blue) 22%,transparent);color:var(--text);background:color-mix(in srgb,var(--blue) 24%,transparent);border:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 36%,transparent),inset 0 1px 0 rgba(255,255,255,.10);}
 .nav .badge{margin-left:auto;background:var(--red);color:#fff;font-weight:800;border-radius:999px;min-width:20px;text-align:center;font-size:10.5px;padding:1px 6px;}
+.nav .badge:empty{display:none;}
 .nav .badge.amber{background:var(--amber);color:#0d1117;}
 .nav .badge.gray{background:var(--border);color:var(--muted);}
 .railFoot{display:flex;font-size:11px;color:var(--dim);border-top:1px solid var(--border);flex-direction:row;align-items:center;gap:4px;padding:8px 0 0;margin-top:2px;}
@@ -2247,13 +2249,14 @@ function metricLatest(key) {
 	if (!s.length) return null;
 	const last = s[s.length - 1].day;
 	const same = s.filter((v) => v.day === last);
-	const val = same.reduce((t, v) => t + (+v.value || 0), 0) / (same.length || 1);
+	const isSum = metricDef(key).agg === 'sum';
+	const val = same.reduce((t, v) => t + (+v.value || 0), 0) / (isSum ? 1 : same.length || 1);
 	const prev = s.filter((v) => v.day < last);
 	let prevVal = null;
 	if (prev.length) {
 		const pd = prev[prev.length - 1].day;
 		const ps = prev.filter((v) => v.day === pd);
-		prevVal = ps.reduce((t, v) => t + (+v.value || 0), 0) / ps.length;
+		prevVal = ps.reduce((t, v) => t + (+v.value || 0), 0) / (isSum ? 1 : ps.length);
 	}
 	return { day: last, value: val, prev: prevVal };
 }
@@ -2261,6 +2264,30 @@ function metricMet(def, v) {
 	if (def.target == null || def.target === '' || v == null) return null;
 	return def.better === 'down' ? v <= +def.target : v >= +def.target;
 }
+// One way to write a measure everywhere: counts (totals) as whole numbers, percentages with one decimal and no space before %.
+const metricUnit = (m) => String((m && (m.unitLabel != null ? m.unitLabel : m.unit)) || '').trim();
+function fmtMetricNum(m, v) {
+	if (v == null || v === '' || isNaN(v)) return '—';
+	v = +v;
+	if (metricUnit(m) === '%') return (Math.round(v * 10) / 10).toFixed(1);
+	if (m && m.agg === 'sum') return Math.round(v).toLocaleString();
+	const r = Math.round(v * 10) / 10;
+	return Number.isInteger(r) ? r.toLocaleString() : r.toFixed(1);
+}
+function fmtMetric(m, v) {
+	const n = fmtMetricNum(m, v);
+	if (n === '—') return n;
+	const u = metricUnit(m);
+	return u === '%' ? n + '%' : u ? n + ' ' + u : n;
+}
+function fmtMetricTarget(m) {
+	if (!m || m.target == null || m.target === '' || isNaN(m.target)) return '';
+	const u = metricUnit(m);
+	const t = (+m.target).toLocaleString();
+	return u === '%' ? t + '%' : u ? t + ' ' + u : t;
+}
+// "Hydraulic leak" reads as "hydraulic leak" inside a sentence; codes like "ABS light" keep their capitals.
+const lcFirst = (s) => (s && /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s || '');
 
 // ---------- written summaries ----------
 // kind: daily | weekly | monthly. Plain sentences, ready for an email, a brief or a Word document.
@@ -2322,7 +2349,7 @@ function buildReport(kind, day) {
 			.filter((a) => isCounted(a) && !isReady(a))
 			.sort((a, b) => (daysInStatus(b, day) || 0) - (daysInStatus(a, day) || 0))
 			.slice(0, 8);
-		for (const a of longest) P(a.name + ' (' + unitDef(a.unit).label + '): ' + statusDef(a.status).label.toLowerCase() + (a.since ? ' for ' + daysInStatus(a, day) + ' days' : '') + (a.reason ? ', ' + a.reason : '') + '.');
+		for (const a of longest) P(a.name + ' (' + unitDef(a.unit).label + '): ' + statusDef(a.status).label.toLowerCase() + (a.since ? ' for ' + daysInStatus(a, day) + ' days' : '') + (a.reason ? ', ' + lcFirst(a.reason) : '') + '.');
 	}
 	if (S.settings.reports.actions) {
 		const open = S.actions.filter(isOpenAction);
@@ -2340,7 +2367,7 @@ function buildReport(kind, day) {
 			H(L('metrics'));
 			for (const [m, v] of ms) {
 				const met = metricMet(m, v.value);
-				P(m.label + ': ' + fmtNum(v.value) + (m.unitLabel ? ' ' + m.unitLabel : '') + (m.target != null && m.target !== '' ? ' against a target of ' + m.target + (met ? ' (met)' : ' (not met)') : '') + (v.prev != null ? ', previously ' + fmtNum(v.prev) : '') + '.');
+				P(m.label + (m.agg === 'sum' ? ' (all ' + L('units').toLowerCase() + ')' : '') + ': ' + fmtMetric(m, v.value) + (fmtMetricTarget(m) ? ' against a target of ' + fmtMetricTarget(m) + (met ? ' (met)' : ' (not met)') : '') + (v.prev != null ? ', previously ' + fmtMetric(m, v.prev) : '') + '.');
 			}
 		}
 	}
@@ -2535,7 +2562,7 @@ const Ask = {
 			const defs = sc.metric ? [metricDef(sc.metric)] : S.settings.metrics;
 			const rows = defs.map((m) => {
 				const v = metricLatest(m.key);
-				return [m.label, v ? fmtNum(v.value) + (m.unitLabel ? ' ' + m.unitLabel : '') : 'no values', m.target != null && m.target !== '' ? m.target : '', v ? fmtDate(v.day) : ''];
+				return [m.label, v ? fmtMetric(m, v.value) : 'no values', fmtMetricTarget(m), v ? fmtDate(v.day) : ''];
 			});
 			return { html: this.table([L('metric'), 'Latest', 'Target', 'As of'], rows) };
 		}
@@ -3336,7 +3363,7 @@ function viewOverview(host) {
 			'<button class="btn ghost sm" id="ovCopy">Copy summary</button>',
 	);
 	h += '<div class="kpiGrid">';
-	h += '<div class="kpi ' + b + '" data-go="#/analytics"><div class="l">Ready</div><div class="v">' + fmtPct(s.readyPct) + '</div><div class="s">Target ' + target + '%' + (delta != null ? ' · ' + (delta >= 0 ? '+' : '') + delta.toFixed(1) + ' in 7 days' : '') + '</div><div class="bar"><i style="width:' + (s.readyPct || 0) + '%;background:' + bandColor(b) + '"></i><b style="left:' + target + '%"></b></div></div>';
+	h += '<div class="kpi ' + b + '" data-go="#/analytics"><div class="l">Ready</div><div class="v">' + fmtPct(s.readyPct) + '</div><div class="s">Target ' + target + '%' + (delta != null ? ' · ' + (Math.abs(delta) < 0.05 ? 'no change in 7 days' : (delta > 0 ? '+' : '−') + Math.abs(delta).toFixed(1) + ' pts in 7 days') : '') + '</div><div class="bar"><i style="width:' + (s.readyPct || 0) + '%;background:' + bandColor(b) + '"></i><b style="left:' + target + '%"></b></div></div>';
 	h += '<div class="kpi" data-go="#/assets"><div class="l">' + esc(L('assets')) + ' ready</div><div class="v">' + s.ready + '<span class="muted" style="font-size:18px"> / ' + s.total + '</span></div><div class="s">' + (s.uncounted ? s.uncounted + ' not counted' : 'All counted') + '</div></div>';
 	h += '<div class="kpi ' + (s.down ? 'bad' : 'good') + '" data-go="#/assets?down=1"><div class="l">Down</div><div class="v">' + s.down + '</div><div class="s">' + esc(call.kind === 'org' ? statusDef(call.lead).label : call.kind === 'none' ? 'None' : 'Mixed causes') + '</div></div>';
 	if (S.settings.modules.actions) {
@@ -3346,7 +3373,7 @@ function viewOverview(host) {
 		for (const m of S.settings.metrics.filter((m) => m.kpi)) {
 			const v = metricLatest(m.key);
 			const met = v ? metricMet(m, v.value) : null;
-			h += '<div class="kpi ' + (met === true ? 'good' : met === false ? 'bad' : '') + '" data-go="#/metrics"><div class="l">' + esc(m.label) + '</div><div class="v">' + (v ? fmtNum(v.value) : '—') + '<span class="muted" style="font-size:15px"> ' + esc(m.unitLabel || '') + '</span></div><div class="s">' + (m.target != null && m.target !== '' ? 'Target ' + esc(m.target) : '') + (v ? ' · ' + fmtDate(v.day, 'short') : '') + '</div></div>';
+			h += '<div class="kpi ' + (met === true ? 'good' : met === false ? 'bad' : '') + '" data-go="#/metrics"><div class="l">' + esc(m.label) + '</div><div class="v">' + (v ? fmtMetricNum(m, v.value) : '—') + (v && metricUnit(m) ? '<span class="muted" style="font-size:15px">' + (metricUnit(m) === '%' ? '%' : ' ' + esc(metricUnit(m))) + '</span>' : '') + '</div><div class="s">' + (fmtMetricTarget(m) ? 'Target ' + esc(fmtMetricTarget(m)) : '') + (v ? (fmtMetricTarget(m) ? ' · ' : '') + fmtDate(v.day, 'short') : '') + '</div></div>';
 		}
 	h += '</div>';
 	h += '<div class="card"><h3 class="first">Bottom line</h3><p style="margin:0;font-size:14.5px;line-height:1.55">' + esc(orgBluf(list, s, target)) + '</p></div>';
@@ -3743,13 +3770,13 @@ function viewMetrics(host) {
 		});
 		const last = vals.length ? vals[vals.length - 1] : null;
 		const met = metricMet(m, last);
-		h += '<div class="card" style="margin:0"><div class="row" style="margin-bottom:6px"><div class="grow"><b style="font-size:15px">' + esc(m.label) + '</b><div class="hint">' + (m.target != null && m.target !== '' ? 'Target ' + esc(m.target) + ' ' + esc(m.unitLabel || '') + (m.better === 'down' ? ' or less' : ' or more') : 'No target') + '</div></div><div style="font-family:var(--num);font-size:26px;font-weight:800;color:' + (met === true ? 'var(--green)' : met === false ? 'var(--red)' : 'var(--text)') + '">' + (last == null ? '—' : fmtNum(last)) + '</div></div>';
+		h += '<div class="card" style="margin:0"><div class="row" style="margin-bottom:6px"><div class="grow"><b style="font-size:15px">' + esc(m.label) + '</b><div class="hint">' + (fmtMetricTarget(m) ? 'Target ' + esc(fmtMetricTarget(m)) + (m.better === 'down' ? ' or less' : ' or more') + (m.agg === 'sum' ? ', all ' + esc(L('units').toLowerCase()) + ' combined' : '') : 'No target') + '</div></div><div style="font-family:var(--num);font-size:26px;font-weight:800;color:' + (met === true ? 'var(--green)' : met === false ? 'var(--red)' : 'var(--text)') + '">' + (last == null ? '—' : esc(fmtMetric(m, last))) + '</div></div>';
 		h += days.length ? '<div class="chartBox">' + Charts.line(days.slice(-60), [{ label: m.label, color: 'var(--blue)', values: vals.slice(-60) }], { target: m.target === '' ? null : m.target, title: m.label }) + '</div>' : '<div class="empty">No values yet.</div>';
 		h += '</div>';
 	}
 	h += '</div>';
 	const recent = S.metricValues.filter((v) => !st.unit || v.unit === st.unit).sort((a, b) => (a.day < b.day ? 1 : -1)).slice(0, 60);
-	h += '<div class="card" style="margin-top:16px"><h3 class="first">Latest values</h3>' + (recent.length ? '<table class="dataTbl"><thead><tr><th>Day</th><th>' + esc(L('metric')) + '</th><th>' + esc(L('unit')) + '</th><th class="num">Value</th><th>Note</th></tr></thead><tbody>' + recent.map((v) => '<tr data-id="' + esc(v.id) + '" style="cursor:pointer"><td>' + esc(fmtDate(v.day)) + '</td><td>' + esc(metricDef(v.metric).label) + '</td><td>' + esc(v.unit ? unitDef(v.unit).label : '') + '</td><td class="num">' + esc(fmtNum(+v.value)) + '</td><td>' + esc(v.note || '') + '</td></tr>').join('') + '</tbody></table>' : '<div class="empty">No values yet.</div>') + '</div>';
+	h += '<div class="card" style="margin-top:16px"><h3 class="first">Latest values</h3>' + (recent.length ? '<table class="dataTbl"><thead><tr><th>Day</th><th>' + esc(L('metric')) + '</th><th>' + esc(L('unit')) + '</th><th class="num">Value</th><th>Note</th></tr></thead><tbody>' + recent.map((v) => '<tr data-id="' + esc(v.id) + '" style="cursor:pointer"><td>' + esc(fmtDate(v.day)) + '</td><td>' + esc(metricDef(v.metric).label) + '</td><td>' + esc(v.unit ? unitDef(v.unit).label : '') + '</td><td class="num">' + esc(fmtMetric(metricDef(v.metric), +v.value)) + '</td><td>' + esc(v.note || '') + '</td></tr>').join('') + '</tbody></table>' : '<div class="empty">No values yet.</div>') + '</div>';
 	host.innerHTML = h;
 	$('#mtUnit', host).onchange = (e) => {
 		st.unit = e.target.value;
@@ -5506,11 +5533,22 @@ function briefFacts(kind, day) {
 		.filter((m) => m.show !== false)
 		.map((m) => {
 			const vals = S.metricValues.filter((v) => v.metric === m.key);
-			const pick = (a, b) => vals.filter((v) => v.day >= a && v.day <= b).map((v) => +v.value || 0);
-			const agg = (arr) => (!arr.length ? null : m.agg === 'sum' ? arr.reduce((t, v) => t + v, 0) : bAvg(arr));
+			const isSum = m.agg === 'sum';
+			// a total (like work orders closed) is compared per entry period, e.g. per week, so it lines up with its target
+			const allDays = Array.from(new Set(vals.map((v) => v.day))).sort();
+			const gaps = allDays.slice(1).map((d, i) => daysBetween(allDays[i], d)).sort((a, b) => a - b);
+			const gap = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 1;
+			const per = gap <= 1 ? 'day' : gap >= 6 && gap <= 8 ? 'week' : gap >= 28 && gap <= 31 ? 'month' : 'entry';
+			const pick = (a, b) => vals.filter((v) => v.day >= a && v.day <= b);
+			const agg = (rows) => {
+				if (!rows.length) return null;
+				if (!isSum) return bAvg(rows.map((v) => +v.value || 0));
+				const days = new Set(rows.map((v) => v.day));
+				return rows.reduce((t, v) => t + (+v.value || 0), 0) / days.size;
+			};
 			const cur = agg(pick(from, day));
 			const prev = agg(pick(pFrom, addDays(from, -1)));
-			return { key: m.key, label: m.label, unit: m.unitLabel || '', target: m.target === '' ? null : m.target, better: m.better, agg: m.agg, value: bR1(cur), prev: bR1(prev), met: m.agg === 'sum' ? null : metricMet(m, cur) };
+			return { key: m.key, label: m.label, unit: m.unitLabel || '', target: m.target === '' ? null : m.target, better: m.better, agg: m.agg, per: isSum ? per : '', value: isSum ? (cur == null ? null : Math.round(cur)) : bR1(cur), prev: isSum ? (prev == null ? null : Math.round(prev)) : bR1(prev), met: metricMet(m, cur) };
 		})
 		.filter((m) => m.value != null);
 	const longDays = +S.settings.trends.stagnantDays || 30;
@@ -5547,7 +5585,7 @@ function briefWrite(f) {
 	if (always.length) out.highlights.push(bList(always.map((u) => u.label)) + (always.length === 1 ? ' was' : ' were') + ' on target every day of the period.');
 	if (f.statusChanges.cameBack) out.highlights.push(W.assets + ' came back to ready ' + f.statusChanges.cameBack + (f.statusChanges.cameBack === 1 ? ' time' : ' times') + ' during the period.');
 	if (f.actions.closed) out.highlights.push(f.actions.closed + ' ' + (f.actions.closed === 1 ? W.action : W.actions).toLowerCase() + (f.actions.closed === 1 ? ' was' : ' were') + ' closed.');
-	for (const m of f.metrics.filter((m) => m.met === true).slice(0, 1)) out.highlights.push(m.label + ' averaged ' + fmtNum(m.value) + (m.unit ? ' ' + m.unit : '') + ', meeting its target of ' + m.target + '.');
+	for (const m of f.metrics.filter((m) => m.met === true).slice(0, 1)) out.highlights.push(m.label + ' averaged ' + fmtMetric(m, m.value) + (m.per ? ' per ' + m.per : '') + ', meeting its target of ' + fmtMetricTarget(m) + '.');
 	if (!out.highlights.length && met) out.highlights.push('The organization stayed above target on average.');
 
 	// what to watch
@@ -5559,7 +5597,7 @@ function briefWrite(f) {
 	if (f.longRunning) out.concerns.push(f.longRunning + ' ' + (f.longRunning === 1 ? W.asset : W.assets).toLowerCase() + (f.longRunning === 1 ? ' has' : ' have') + ' been down ' + f.longDays + ' days or more.');
 	const top = f.statusChanges.reasons[0];
 	if (top && top.n >= 3) out.concerns.push('"' + top.reason + '" was the most common reason for going down (' + top.n + ' times).');
-	for (const m of f.metrics.filter((m) => m.met === false).slice(0, 1)) out.concerns.push(m.label + ' averaged ' + fmtNum(m.value) + (m.unit ? ' ' + m.unit : '') + ', short of its target of ' + m.target + '.');
+	for (const m of f.metrics.filter((m) => m.met === false).slice(0, 1)) out.concerns.push(m.label + ' averaged ' + fmtMetric(m, m.value) + (m.per ? ' per ' + m.per : '') + ', short of its target of ' + fmtMetricTarget(m) + '.');
 	if (!out.concerns.length) out.concerns.push('Nothing stood out as a risk this period.');
 
 	// suggested next steps
@@ -5672,7 +5710,7 @@ function briefHtml(f, words, by) {
 	if (f.metrics.length)
 		h +=
 			'<section class="bfSec"><h2>' + esc(L('metrics')) + '</h2><table><thead><tr><th>Measure</th><th class="n">' + 'This period' + '</th><th class="n">Before</th><th class="n">Target</th></tr></thead><tbody>' +
-			f.metrics.map((m) => '<tr><td>' + esc(m.label) + (m.agg === 'sum' ? ' (total)' : '') + '</td><td class="n">' + fmtNum(m.value) + (m.unit ? ' ' + esc(m.unit) : '') + '</td><td class="n">' + fmtNum(m.prev) + '</td><td class="n">' + (m.target == null ? '—' : esc(m.target) + (m.met == null ? '' : m.met ? ' (met)' : ' (not met)')) + '</td></tr>').join('') +
+			f.metrics.map((m) => '<tr><td>' + esc(m.label) + (m.per ? ' (per ' + esc(m.per) + ', all ' + esc(L('units').toLowerCase()) + ')' : '') + '</td><td class="n">' + esc(fmtMetric(m, m.value)) + '</td><td class="n">' + esc(fmtMetric(m, m.prev)) + '</td><td class="n">' + (m.target == null ? '—' : esc(fmtMetricTarget(m)) + (m.met == null ? '' : m.met ? ' (met)' : ' (not met)')) + '</td></tr>').join('') +
 			'</tbody></table></section>';
 	if (S.settings.reports.signature) h += '<p class="bfSig">' + esc(S.settings.reports.signature) + '</p>';
 	h += '<footer class="bfFoot">' + esc(S.settings.reports.footer || f.org + ' · ' + f.label + ' briefing · ' + fmtDate(f.day)) + '</footer>';
@@ -6835,6 +6873,8 @@ function loadDemo() {
 	st.types = [{ key: 'BOX', label: 'Box truck', target: 80 }, { key: 'VAN', label: 'Cargo van', target: null }, { key: 'FORK', label: 'Forklift', target: 70 }, { key: 'REEF', label: 'Refrigerated trailer', target: null }];
 	st.fields = [{ key: 'odometer', label: 'Odometer', kind: 'number', options: '', show: false }, { key: 'nextService', label: 'Next service', kind: 'date', options: '', show: true }];
 	st.metrics = [{ key: 'ontime', label: 'On-time deliveries', unitLabel: '%', target: 95, better: 'up', agg: 'avg', kpi: true, show: true }, { key: 'wo', label: 'Work orders closed', unitLabel: '', target: 20, better: 'up', agg: 'sum', kpi: false, show: true }];
+	// a limited vehicle's reason has to fit the kind of vehicle
+	const limitedWhy = { BOX: ['Lift gate inoperative', 'Cargo door latch sticking'], VAN: ['Backup camera out', 'Cargo door latch sticking'], FORK: ['Mast tilt slow', 'Backup alarm inoperative'], REEF: ['Reefer unit intermittent', 'Door seal worn'] };
 	const reasons = { DOWN_MAINT: ['Brake service', 'Engine fault code', 'Scheduled inspection', 'Tire replacement', 'Hydraulic leak'], DOWN_PARTS: ['Waiting on alternator', 'Waiting on compressor', 'Backordered sensor'], DOWN_EXT: ['At dealer for warranty work', 'Body shop'], LIMITED: ['Lift gate inoperative', 'Reefer unit intermittent'], OUT: ['Pending disposal'] };
 	S.assets = [];
 	S.events = [];
@@ -6849,7 +6889,7 @@ function loadDemo() {
 			for (let i = 0; i < cnt; i++) {
 				const s = pickW([['READY', 84], ['LIMITED', 5], ['DOWN_MAINT', 9], ['DOWN_PARTS', u.key === 'VALLEY' ? 12 : 4], ['DOWN_EXT', 3], ['OUT', 2]]);
 				const since = addDays(today, -Math.floor(rnd() * (s === 'READY' ? 90 : 40)));
-				const a = { id: uid('a'), name: t.key + '-' + n++, type: t.key, unit: u.key, group: u.group, status: s, reason: reasons[s] ? reasons[s][Math.floor(rnd() * reasons[s].length)] : '', since, notes: '', extra: { odometer: Math.round(20000 + rnd() * 180000), nextService: addDays(today, Math.floor(rnd() * 120) - 10) }, createdAt: nowIso() };
+				const a = { id: uid('a'), name: t.key + '-' + n++, type: t.key, unit: u.key, group: u.group, status: s, reason: (s === 'LIMITED' ? limitedWhy[t.key] : reasons[s]) ? (s === 'LIMITED' ? limitedWhy[t.key] : reasons[s])[Math.floor(rnd() * (s === 'LIMITED' ? limitedWhy[t.key] : reasons[s]).length)] : '', since, notes: '', extra: { odometer: Math.round(20000 + rnd() * 180000), nextService: addDays(today, Math.floor(rnd() * 120) - 10) }, createdAt: nowIso() };
 				S.assets.push(a);
 				const ev = (day, from, to, reason) => S.events.push({ id: uid('e'), assetId: a.id, assetName: a.name, day, from, to, reason: reason || '', at: day + 'T08:00:00Z' });
 				// an earlier down spell for some, so Status history has more than one chip to show
@@ -6877,8 +6917,9 @@ function loadDemo() {
 			for (const t of st.types) {
 				const list = S.assets.filter((a) => a.unit === u.key && a.type === t.key);
 				const cur = summarize(list);
-				const swing = -0.1 * (d / 365) + Math.sin((d + u.key.length * 3) / 9) * 0.06 + (rnd() - 0.5) * 0.08 - (u.key === 'VALLEY' ? valleyDip(d) : valleyDip(d) * 0.2);
-				const ready = Math.max(0, Math.min(cur.total, Math.round(cur.ready + cur.total * swing)));
+				const swing = -0.1 * (d / 365) + Math.sin((d + u.key.length * 3) / 9) * 0.06 + (rnd() - 0.5) * 0.08 - (u.key === 'VALLEY' ? valleyDip(d) : valleyDip(d) * 0.2) - (d >= 6 && d <= 9 ? 0.05 : 0);
+				// random rounding, so small groups still move a little from day to day
+				const ready = Math.max(0, Math.min(cur.total, Math.floor(cur.ready + cur.total * swing + rnd())));
 				const down = cur.total - ready;
 				const maint = Math.round(down * (u.key === 'VALLEY' && valleyDip(d) > 0.05 ? 0.3 : 0.6)),
 					parts = down - maint;
