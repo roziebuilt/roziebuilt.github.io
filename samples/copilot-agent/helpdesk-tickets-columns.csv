@@ -1,0 +1,7 @@
+Display name,Internal name,Type,Choices or notes,Required
+Title,Title,Single line of text,Category from the agent,Yes
+Details,Details,Multiple lines of text,Plain text,Yes
+Requester,Requester,Single line of text,Email from the agent,Yes
+Status,Status,Choice,New; In progress; Waiting on requester; Resolved (default New),Yes
+Assigned to,AssignedTo,Person,,No
+Source,Source,Choice,Agent; Email; Walk-up (default Agent),No

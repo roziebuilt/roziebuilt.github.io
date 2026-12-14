@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Power Apps time-off request app · Rozie Built sample</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A canvas app for time-off requests: staff see their balance and request days off, managers approve from their phone, and everyone sees who&#x27;s out. Includes the Power Fx formulas and SharePoint list setup.">
+<link rel="canonical" href="https://roziebuilt.com/samples/power-app/">
+<meta property="og:title" content="Power Apps time-off request app · Rozie Built sample">
+<meta property="og:description" content="A canvas app for time-off requests: staff see their balance and request days off, managers approve from their phone, and everyone sees who&#x27;s out. Includes the Power Fx formulas and SharePoint list setup.">
+<meta name="theme-color" content="#0f6cbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6cbd'/%3E%3Crect x='7' y='17' width='5' height='8' rx='1.5' fill='%23fff'/%3E%3Crect x='13.5' y='12' width='5' height='13' rx='1.5' fill='%23fff'/%3E%3Crect x='20' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--bg2:#f5f6f8;--card:#fff;--line:#e1e4e8;--ink:#1b1d21;--ink2:#4a5160;--ink3:#6b7280;--accent:#0f6cbd;--accentInk:#fff;--accentSoft:#e8f1fb;--ok:#107c41;--okSoft:#e7f4ec;--warn:#b45309;--warnSoft:#fdf3e6;--bad:#c4314b;--badSoft:#fbe9ec;--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sbar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
+.sbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.mark svg{width:26px;height:26px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--warnSoft);color:var(--warn)}
+.sbar .sp{flex:1}
+.sbar nav a{color:var(--ink2);text-decoration:none;font-size:14px;margin-left:18px}
+.sbar nav a:hover{color:var(--ink)}
+.sbar nav a.cta{background:var(--accent);color:var(--accentInk);padding:6px 12px;border-radius:6px;font-weight:600}
+.intro{padding:36px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.kicker{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 8px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink2);margin:0}
+.gets{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gets h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.gets ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
+.gets li{margin:3px 0}
+.stage{margin:28px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.stagehead{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.stagehead h2{font-size:16px;margin:0}
+.stagehead .hint{font-size:13px;color:var(--ink3)}
+.files{padding:8px 0 40px}
+.files h2,.how h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.files .sub,.how .sub{color:var(--ink2);margin:0 0 16px}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fcard{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
+.fcard:hover{border-color:var(--accent)}
+.fcard .ext{flex:none;font:700 11px var(--mono);background:var(--accentSoft);color:var(--accent);border-radius:6px;padding:6px 7px;min-width:44px;text-align:center}
+.fcard b{display:block;font-size:14px}
+.fcard span{font-size:13px;color:var(--ink2)}
+.how{padding:8px 0 32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 46px;position:relative;background:var(--card);font-size:14px;color:var(--ink2)}
+.steps div b{color:var(--ink);display:block;margin-bottom:2px}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:6px;background:var(--accentSoft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
+footer.sfoot{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--ink3);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 12px;font:600 13px var(--font);color:var(--ink2);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accentSoft);color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1b1d21;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+code,pre{font-family:var(--mono);font-size:12.5px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;max-height:420px;margin:0;line-height:1.45}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.b-ok{background:var(--okSoft);color:var(--ok)}.b-warn{background:var(--warnSoft);color:var(--warn)}.b-bad{background:var(--badSoft);color:var(--bad)}.b-info{background:var(--accentSoft);color:var(--accent)}.b-mute{background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+@media (max-width:860px){.intro{grid-template-columns:1fr}.sbar nav a:not(.cta){display:none}h1{font-size:28px}}
+@media print{.sbar,.toast{display:none}}
+
+.grow{flex:1}
+.pa{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}
+.device{background:#1b1d21;border-radius:36px;padding:12px;width:380px;max-width:100%;margin:0 auto;box-shadow:0 20px 40px rgba(15,23,42,.18)}
+.app{background:#f5f6f8;border-radius:26px;height:680px;display:flex;flex-direction:column;overflow:hidden;position:relative;font-size:14px}
+.abar{background:#2f6b4f;color:#fff;padding:20px 16px 12px;display:flex;justify-content:space-between;align-items:flex-end;font-weight:600;font-size:17px}
+.abar .me{font-size:12px;font-weight:500;opacity:.9}
+.ascreen{flex:1;overflow:auto;padding:14px}
+.atabs{display:flex;background:#fff;border-top:1px solid var(--line)}
+.atabs button{flex:1;border:0;background:none;padding:10px 4px 14px;font:600 12px var(--font);color:var(--ink3);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.atabs button i{font-style:normal;font-size:17px}
+.atabs button.on{color:#2f6b4f}
+.atabs .bdg{background:#c4314b;color:#fff;border-radius:8px;font-size:10px;padding:0 5px;margin-left:2px}
+.bal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.bal div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.bal b{display:block;font-size:22px;color:#2f6b4f;font-family:var(--display)}.bal span{font-size:12px;color:var(--ink2)}
+.ah{font-size:13px;font-weight:700;color:var(--ink2);margin:6px 0 8px;text-transform:uppercase;letter-spacing:.03em}
+.ri{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ri b{display:block;font-size:14px}.ri span{font-size:12.5px;color:var(--ink2)}
+.st{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.s-Pending{color:#0f6cbd;background:#e8f1fb}.s-Approved{color:#107c41;background:#e7f4ec}.s-Denied{color:#c4314b;background:#fbe9ec}
+.big{width:100%;border:0;border-radius:10px;padding:12px;font:600 15px var(--font);cursor:pointer;background:#2f6b4f;color:#fff;margin-top:6px}
+.big:disabled{background:#c8ccd2;cursor:not-allowed}
+.big.alt{background:#fff;color:#2f6b4f;border:1px solid #2f6b4f}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--ink2)}
+.fld input,.fld select,.fld textarea{font:15px var(--font);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc{background:#eaf0ed;color:#24523d;border-radius:8px;padding:9px 11px;font-size:13.5px;margin-bottom:10px}
+.err{color:#c4314b;font-size:13px;min-height:18px;margin:0 0 4px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.pc b{font-size:15px}.pc .m{font-size:13px;color:var(--ink2);margin:3px 0 8px}
+.pc textarea{width:100%;font:14px var(--font);padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.pc .bb{display:flex;gap:8px}.pc .bb button{flex:1;border-radius:8px;padding:9px;font:600 14px var(--font);cursor:pointer}
+.ok{background:#107c41;color:#fff;border:0}.no{background:#fff;color:#c4314b;border:1px solid #f1c3cc}
+.empty{color:var(--ink3);text-align:center;padding:24px 8px;font-size:13.5px}
+.day{font-size:12px;font-weight:700;color:var(--ink3);margin:10px 0 4px}
+.out{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.av{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
+.out b{display:block;font-size:13.5px}.out span{font-size:12px;color:var(--ink2)}
+.note{position:absolute;left:14px;right:14px;bottom:76px;background:#107c41;color:#fff;border-radius:8px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.note.warn{background:#8a5a00}
+.fx{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.fxhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.fxi{margin-bottom:12px}.fxi h4{margin:0 0 5px;font:600 13px var(--mono);color:var(--ink2)}
+.fx pre.code{max-height:none;font-size:12px}
+@media (max-width:900px){.pa{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="sbar"><div class="wrap">
+  <a class="mark" href="https://roziebuilt.com/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6cbd"/><rect x="7" y="17" width="5" height="8" rx="1.5" fill="#fff"/><rect x="13.5" y="12" width="5" height="13" rx="1.5" fill="#fff"/><rect x="20" y="7" width="5" height="18" rx="1.5" fill="#fff"/></svg>Rozie Built</a>
+  <span class="pill">Sample · made-up data</span>
+  <span class="sp"></span>
+  <nav><a href="https://roziebuilt.com/samples/">All samples</a><a href="https://roziebuilt.com/#work">Case studies</a><a class="cta" href="https://www.upwork.com/freelancers/~0140638d6d0ef50631">Hire me on Upwork</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <p class="kicker">Sample · Power Apps canvas app</p>
+    <h1>A time-off app staff use from their phone, and managers approve in two taps</h1>
+    <p class="lede">Employees see what they have left, pick dates, and the app counts the workdays and checks the balance before anything is sent. Managers get their own approvals screen, and everyone can see who's out. Click through it below as an employee, then switch to the manager. The panel on the right shows the Power Fx behind each screen.</p>
+  </div>
+  <div class="gets">
+    <h2>What the client gets</h2>
+    <ul>
+      <li>The canvas app, built for phone and desktop, in their own environment</li>
+      <li>Two SharePoint lists for requests and balances, so no premium license is needed</li>
+      <li>Checks before sending: dates, weekends, and hours left</li>
+      <li>A manager approvals screen and a team "who's out" view</li>
+      <li>The formulas documented screen by screen, for whoever maintains it</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" aria-label="App preview">
+  <div class="stagehead"><h2>Try it</h2><span class="hint">Request time off as Jordan, then switch to Priya to approve it.</span>
+    <span class="grow"></span>
+    <div class="seg" id="who"><button type="button" data-u="jordan" class="on">Jordan (employee)</button><button type="button" data-u="priya">Priya (manager)</button></div>
+    <button type="button" class="btn sm" id="reset">Reset</button>
+  </div>
+  <div class="pa">
+    <div class="device"><div class="app" id="app">
+      <div class="abar"><span id="atitle">Time Off</span><span class="me" id="me"></span></div>
+      <div class="ascreen" id="screen"></div>
+      <nav class="atabs" id="atabs"></nav>
+      <div class="note" id="note" hidden></div>
+    </div></div>
+    <aside class="fx">
+      <div class="fxhead"><b>Power Fx on this screen</b><span id="fxScreen" class="badge b-info"></span></div>
+      <div id="fx"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="files">
+  <h2>The real build files</h2>
+  <p class="sub">Every formula from the app, screen by screen, and the SharePoint list setup. The app itself goes to the client as a solution or .msapp package in their environment.</p>
+  <div class="flist">
+    <a class="fcard" href="power-fx-formulas.md" download><span class="ext">MD</span><div><b>power-fx-formulas.md</b><span>Named formulas, galleries, validation, Patch and approvals</span></div></a>
+    <a class="fcard" href="list-columns.csv" download><span class="ext">CSV</span><div><b>list-columns.csv</b><span>Time Off Requests and Time Off Balances columns</span></div></a>
+  </div>
+</section>
+
+<section class="how">
+  <h2>How it goes in</h2>
+  <p class="sub">A first working version usually takes a week, then a round of changes after staff try it.</p>
+  <div class="steps">
+    <div><b>Agree the rules</b>Leave types, hours per day, holidays, who approves, and how balances reset.</div>
+    <div><b>Build the lists</b>Requests and balances in SharePoint, with indexed columns so it stays fast.</div>
+    <div><b>Build the app</b>Screens, checks and approvals, tested on a phone and in Teams.</div>
+    <div><b>Roll out</b>Share with staff, pin it in Teams, and add a reminder flow if wanted.</div>
+  </div>
+</section>
+
+</main>
+<footer class="sfoot"><div class="wrap">© 2026 Rozie Built · Robert “Rozie” Rosado, Microsoft 365 and Power Platform developer · roziebuilt.com<br>“Cedar Ridge Supply Co.” and every name, number and address in this sample are made up for demonstration.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1900)}
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAY=864e5,today=new Date();today.setHours(0,0,0,0);
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const parse=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const nextDow=(dow,add)=>{const d=new Date(today);d.setDate(d.getDate()+((dow-d.getDay()+7)%7||7)+(add||0));return d};
+const fmt=s=>{const d=parse(s);return d?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):''};
+function workdays(a,b){const s=parse(a),e=parse(b);if(!s||!e||e<s)return 0;let n=0;for(let t=s.getTime();t<=e.getTime();t+=DAY){const w=new Date(t).getDay();if(w!==0&&w!==6)n++}return n}
+const USERS={jordan:{name:'Jordan Ellis',c:'#2f6b4f',mgr:'priya'},priya:{name:'Priya Shah',c:'#0f6cbd',mgr:null},sam:{name:'Sam Rivera',c:'#1b6f7a',mgr:'priya'},dana:{name:'Dana Ortiz',c:'#5b3fa0',mgr:'priya'}};
+let state,user='jordan',screen='home',noteT;
+function seed(){
+  const m1=nextDow(1),m2=nextDow(1,7);
+  return {bal:{jordan:{Vacation:64,Sick:32,Personal:16},priya:{Vacation:96,Sick:40,Personal:16},sam:{Vacation:40,Sick:24,Personal:8},dana:{Vacation:72,Sick:32,Personal:16}},
+   req:[
+    {id:1,who:'jordan',type:'Vacation',start:iso(m2),end:iso(m2.getTime()+DAY),hours:16,status:'Approved',note:'Family visit'},
+    {id:2,who:'sam',type:'Vacation',start:iso(m1),end:iso(m1.getTime()+2*DAY),hours:24,status:'Pending',note:'Trip out of town'},
+    {id:3,who:'dana',type:'Personal',start:iso(nextDow(5)),end:iso(nextDow(5)),hours:8,status:'Pending',note:'Moving day'},
+    {id:4,who:'priya',type:'Sick',start:iso(today.getTime()-3*DAY),end:iso(today.getTime()-3*DAY),hours:8,status:'Approved',note:''}
+   ],next:5,form:{type:'Vacation',start:iso(nextDow(1,14)),end:iso(nextDow(1,14).getTime()+4*DAY),note:''}};
+}
+state=seed();
+const U=()=>USERS[user];
+const pendingFor=u=>state.req.filter(r=>r.status==='Pending'&&USERS[r.who].mgr===u);
+const initials=n=>n.split(' ').map(x=>x[0]).join('');
+function note(t,warn){const n=$('note');n.textContent=t;n.className='note'+(warn?' warn':'');n.hidden=false;clearTimeout(noteT);noteT=setTimeout(()=>n.hidden=true,2200)}
+function validate(f){
+  const wd=workdays(f.start,f.end),left=state.bal[user][f.type];
+  if(!f.start||!f.end)return[wd,'Pick a start and end date.'];
+  if(parse(f.end)<parse(f.start))return[wd,'The end date is before the start date.'];
+  if(parse(f.start)<today)return[wd,'The start date has passed.'];
+  if(wd===0)return[wd,'Those dates are all weekend days.'];
+  if(wd*8>left)return[wd,"That's more hours than you have left."];
+  return[wd,''];
+}
+const FX={
+ home:[['galBalances.Items',"Filter('Time Off Balances', EmployeeEmail = MyEmail)"],['galMyRequests.Items',"SortByColumns(\n    Filter('Time Off Requests', EmployeeEmail = MyEmail),\n    \"StartDate\", SortOrder.Descending\n)"],['btnApprovals.Visible','IsManager']],
+ request:[['locWorkdays',"CountIf(\n    ForAll(\n        Sequence(DateDiff(dpStart.SelectedDate, dpEnd.SelectedDate, TimeUnit.Days) + 1),\n        DateAdd(dpStart.SelectedDate, Value - 1, TimeUnit.Days)\n    ),\n    Weekday(Value, StartOfWeek.Monday) < 6\n)"],['btnSubmit.DisplayMode','If(IsBlank(lblError.Text), DisplayMode.Edit, DisplayMode.Disabled)'],['btnSubmit.OnSelect',"Patch('Time Off Requests', Defaults('Time Off Requests'), {\n    EmployeeEmail: MyEmail,\n    ManagerEmail: MyManagerEmail,\n    RequestType: ddType.Selected,\n    StartDate: dpStart.SelectedDate,\n    EndDate: dpEnd.SelectedDate,\n    Hours: locWorkdays * 8,\n    Status: {Value: \"Pending\"}\n})"]],
+ approvals:[['galPending.Items',"Filter('Time Off Requests',\n    ManagerEmail = MyEmail && Status.Value = \"Pending\")"],['btnApprove.OnSelect',"With({req: ThisItem, bal: LookUp('Time Off Balances',\n    EmployeeEmail = ThisItem.EmployeeEmail &&\n    BalanceType.Value = ThisItem.RequestType.Value)},\n    Patch('Time Off Requests', req, {Status: {Value: \"Approved\"}});\n    Patch('Time Off Balances', bal, {HoursLeft: bal.HoursLeft - req.Hours})\n)"]],
+ out:[['galOut.Items',"Filter('Time Off Requests',\n    Status.Value = \"Approved\",\n    StartDate <= DateAdd(Today(), 14, TimeUnit.Days),\n    EndDate >= Today())"]]
+};
+const NAMES={home:'scrHome',request:'scrRequest',approvals:'scrApprovals',out:'scrWhosOut'};
+function render(){
+  const u=U(),pend=pendingFor(user);
+  if(screen==='approvals'&&!pend.length&&!Object.values(USERS).some(x=>x.mgr===user))screen='home';
+  $('me').textContent=u.name;
+  const tabs=[['home','⌂','Home'],['request','+','Request'],...(Object.values(USERS).some(x=>x.mgr===user)?[['approvals','✓','Approvals']]:[]),['out','◷',"Who's out"]];
+  $('atabs').innerHTML=tabs.map(t=>'<button type="button" data-s="'+t[0]+'" class="'+(screen===t[0]?'on':'')+'"><i>'+t[1]+'</i><span>'+t[2]+(t[0]==='approvals'&&pend.length?'<span class="bdg">'+pend.length+'</span>':'')+'</span></button>').join('');
+  $('atitle').textContent={home:'Time Off',request:'New request',approvals:'Approvals',out:"Who's out"}[screen];
+  const s=$('screen');
+  if(screen==='home'){
+    const b=state.bal[user],mine=state.req.filter(r=>r.who===user).sort((a,c)=>c.start.localeCompare(a.start));
+    s.innerHTML='<div class="bal">'+['Vacation','Sick','Personal'].map(k=>'<div><b>'+b[k]+'</b><span>'+k+' hours</span></div>').join('')+'</div><div class="ah">My requests</div>'+(mine.length?mine.map(r=>'<div class="ri"><div><b>'+esc(r.type)+' · '+fmt(r.start)+(r.end!==r.start?' to '+fmt(r.end):'')+'</b><span>'+r.hours+' hours'+(r.comment?' · "'+esc(r.comment)+'"':'')+'</span></div><span class="st s-'+r.status+'">'+r.status+'</span></div>').join(''):'<div class="empty">No requests yet.</div>')+'<button type="button" class="big" data-go="request">Request time off</button>';
+  }else if(screen==='request'){
+    const f=state.form,[wd,err]=validate(f);
+    s.innerHTML='<label class="fld">Type<select id="fType">'+['Vacation','Sick','Personal'].map(t=>'<option'+(t===f.type?' selected':'')+'>'+t+'</option>').join('')+'</select></label><div class="row2"><label class="fld">Start<input type="date" id="fStart" value="'+f.start+'"></label><label class="fld">End<input type="date" id="fEnd" value="'+f.end+'"></label></div><div class="calc" id="calc">'+wd+' workdays · '+wd*8+' hours · '+state.bal[user][f.type]+' '+f.type.toLowerCase()+' hours left</div><label class="fld">Note for your manager<textarea id="fNote" rows="2">'+esc(f.note)+'</textarea></label><p class="err" id="ferr">'+esc(err)+'</p><button type="button" class="big" id="submit"'+(err?' disabled':'')+'>Send request</button><button type="button" class="big alt" data-go="home">Cancel</button>';
+  }else if(screen==='approvals'){
+    s.innerHTML=pend.length?pend.map(r=>'<div class="pc" data-id="'+r.id+'"><b>'+esc(USERS[r.who].name)+'</b><div class="m">'+esc(r.type)+' · '+fmt(r.start)+(r.end!==r.start?' to '+fmt(r.end):'')+' · '+r.hours+' h<br>'+state.bal[r.who][r.type]+' h left'+(r.note?' · "'+esc(r.note)+'"':'')+'</div><textarea rows="1" placeholder="Comment (optional)"></textarea><div class="bb"><button type="button" class="ok" data-act="Approved">Approve</button><button type="button" class="no" data-act="Denied">Deny</button></div></div>').join(''):'<div class="empty">Nothing waiting for you. Nice.</div>';
+  }else{
+    const end=today.getTime()+14*DAY,list=state.req.filter(r=>r.status==='Approved'&&parse(r.start).getTime()<=end&&parse(r.end)>=today).sort((a,c)=>a.start.localeCompare(c.start));
+    s.innerHTML='<div class="ah">Next 14 days</div>'+(list.length?list.map(r=>'<div class="out"><span class="av" style="background:'+USERS[r.who].c+'">'+initials(USERS[r.who].name)+'</span><div><b>'+esc(USERS[r.who].name)+'</b><span>'+esc(r.type)+' · '+fmt(r.start)+(r.end!==r.start?' to '+fmt(r.end):'')+'</span></div></div>').join(''):'<div class="empty">Nobody is out in the next two weeks.</div>');
+  }
+  $('fxScreen').textContent=NAMES[screen];
+  $('fx').innerHTML=FX[screen].map(x=>'<div class="fxi"><h4>'+esc(x[0])+'</h4><pre class="code">'+esc(x[1])+'</pre></div>').join('');
+}
+function syncForm(){const f=state.form;f.type=$('fType').value;f.start=$('fStart').value;f.end=$('fEnd').value;f.note=$('fNote').value;const[wd,err]=validate(f);$('calc').textContent=wd+' workdays · '+wd*8+' hours · '+state.bal[user][f.type]+' '+f.type.toLowerCase()+' hours left';$('ferr').textContent=err;$('submit').disabled=!!err}
+$('screen').addEventListener('input',e=>{if(e.target.closest('#fType,#fStart,#fEnd,#fNote'))syncForm()});
+$('screen').addEventListener('change',e=>{if(e.target.closest('#fType,#fStart,#fEnd'))syncForm()});
+$('screen').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){screen=g.dataset.go;render();return}
+  if(e.target.id==='submit'){syncForm();const f=state.form,[wd,err]=validate(f);if(err)return;
+    state.req.push({id:state.next++,who:user,type:f.type,start:f.start,end:f.end,hours:wd*8,status:USERS[user].mgr?'Pending':'Approved',note:f.note.trim()});
+    if(!USERS[user].mgr)state.bal[user][f.type]-=wd*8;
+    state.form.note='';screen='home';render();note(USERS[user].mgr?'Request sent to '+USERS[USERS[user].mgr].name:'Saved');return}
+  const a=e.target.closest('[data-act]');if(a){const card=a.closest('.pc'),r=state.req.find(x=>x.id==card.dataset.id);r.status=a.dataset.act;r.comment=card.querySelector('textarea').value.trim();if(r.status==='Approved')state.bal[r.who][r.type]-=r.hours;render();note((r.status==='Approved'?'Approved':'Denied')+' for '+USERS[r.who].name,r.status!=='Approved')}
+});
+$('atabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;screen=b.dataset.s;render()});
+$('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;user=b.dataset.u;[...$('who').children].forEach(x=>x.classList.toggle('on',x===b));screen=user==='priya'&&pendingFor('priya').length?'approvals':'home';render();toast('Signed in as '+U().name)});
+$('reset').onclick=()=>{state=seed();screen='home';render();toast('Sample reset')};
+render();
+window.__pa={get state(){return state},workdays};
+})();
+
+</script>
+
+</body>
+</html>

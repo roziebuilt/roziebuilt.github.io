@@ -1,0 +1,56 @@
+# "Create a ticket" topic in Copilot Studio's code view (YAML).
+# Sample by Rozie Built (roziebuilt.com). Recreate in the topic canvas or paste into code view,
+# then pick the real "Create helpdesk ticket" flow in the action node (the flowId below is a placeholder).
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Create a ticket
+    triggerQueries:
+      - open a ticket
+      - report a problem
+      - I need help from IT
+      - something is broken
+      - submit a helpdesk request
+
+  actions:
+    - kind: Question
+      id: askCategory
+      variable: init:Topic.Category
+      prompt: What do you need help with?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: Computer
+              displayName: Laptop or computer
+            - id: EmailTeams
+              displayName: Email or Teams
+            - id: Printer
+              displayName: Printer or scanner
+            - id: Access
+              displayName: Access to a site or app
+
+    - kind: Question
+      id: askDetails
+      variable: init:Topic.Details
+      prompt: Tell me what's happening in a sentence or two.
+      entity: StringPrebuiltEntity
+
+    - kind: InvokeFlowAction
+      id: createTicket
+      input:
+        binding:
+          Category: =Topic.Category
+          Details: =Topic.Details
+          Requester: =System.User.Email
+      output:
+        binding:
+          TicketNumber: Topic.TicketNumber
+      flowId: 00000000-0000-0000-0000-000000000000
+
+    - kind: SendActivity
+      id: confirm
+      activity: "Ticket {Topic.TicketNumber} is open. IT will reply to you in Teams within one business day."

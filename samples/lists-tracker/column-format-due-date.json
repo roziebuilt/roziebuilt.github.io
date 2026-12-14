@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": { "display": "flex", "align-items": "center", "gap": "6px" },
+  "children": [
+    {
+      "elmType": "span",
+      "txtContent": "=if(@currentField == '', '', toLocaleDateString(@currentField))",
+      "style": {
+        "color": "=if(@currentField != '' && @currentField < @now && [$Status] != 'Done', '#c4314b', '')",
+        "font-weight": "=if(@currentField != '' && @currentField < @now && [$Status] != 'Done', '600', '')"
+      }
+    },
+    {
+      "elmType": "span",
+      "txtContent": "Overdue",
+      "style": {
+        "display": "=if(@currentField != '' && @currentField < @now && [$Status] != 'Done', 'inline-block', 'none')",
+        "font-size": "11px",
+        "font-weight": "600",
+        "padding": "1px 6px",
+        "border-radius": "8px",
+        "color": "#c4314b",
+        "background-color": "#fbe9ec"
+      }
+    }
+  ]
+}

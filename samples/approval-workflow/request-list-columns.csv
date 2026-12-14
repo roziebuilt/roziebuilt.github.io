@@ -1,0 +1,13 @@
+Display name,Internal name,Type,Choices or notes,Required
+Title,Title,Single line of text,What is being bought,Yes
+Vendor,Vendor,Single line of text,,Yes
+Amount,Amount,Currency,USD,Yes
+Cost center,CostCenter,Choice,Warehouse; Retail; Office; Marketing,Yes
+Justification,Justification,Multiple lines of text,Plain text,Yes
+Needed by,NeededBy,Date only,,No
+Status,Status,Choice,Submitted; Waiting on manager; Waiting on finance; Approved; Rejected (default Submitted),Yes
+Manager,Manager,Person,Filled by the flow,No
+Manager decision,ManagerDecision,Single line of text,Filled by the flow,No
+Finance decision,FinanceDecision,Single line of text,Filled by the flow,No
+Approver comments,ApproverComments,Multiple lines of text,Filled by the flow,No
+Decided on,DecidedOn,Date and time,Filled by the flow,No

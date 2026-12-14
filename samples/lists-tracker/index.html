@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SharePoint Lists project tracker with status views · Rozie Built sample</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Microsoft Lists project tracker with color-coded status, overdue dates, a board, a timeline and a summary page, plus the real column formatting JSON and a PnP PowerShell setup script.">
+<link rel="canonical" href="https://roziebuilt.com/samples/lists-tracker/">
+<meta property="og:title" content="SharePoint Lists project tracker with status views · Rozie Built sample">
+<meta property="og:description" content="A Microsoft Lists project tracker with color-coded status, overdue dates, a board, a timeline and a summary page, plus the real column formatting JSON and a PnP PowerShell setup script.">
+<meta name="theme-color" content="#0f6cbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6cbd'/%3E%3Crect x='7' y='17' width='5' height='8' rx='1.5' fill='%23fff'/%3E%3Crect x='13.5' y='12' width='5' height='13' rx='1.5' fill='%23fff'/%3E%3Crect x='20' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--bg2:#f5f6f8;--card:#fff;--line:#e1e4e8;--ink:#1b1d21;--ink2:#4a5160;--ink3:#6b7280;--accent:#0f6cbd;--accentInk:#fff;--accentSoft:#e8f1fb;--ok:#107c41;--okSoft:#e7f4ec;--warn:#b45309;--warnSoft:#fdf3e6;--bad:#c4314b;--badSoft:#fbe9ec;--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sbar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
+.sbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.mark svg{width:26px;height:26px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--warnSoft);color:var(--warn)}
+.sbar .sp{flex:1}
+.sbar nav a{color:var(--ink2);text-decoration:none;font-size:14px;margin-left:18px}
+.sbar nav a:hover{color:var(--ink)}
+.sbar nav a.cta{background:var(--accent);color:var(--accentInk);padding:6px 12px;border-radius:6px;font-weight:600}
+.intro{padding:36px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.kicker{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 8px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink2);margin:0}
+.gets{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gets h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.gets ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
+.gets li{margin:3px 0}
+.stage{margin:28px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.stagehead{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.stagehead h2{font-size:16px;margin:0}
+.stagehead .hint{font-size:13px;color:var(--ink3)}
+.files{padding:8px 0 40px}
+.files h2,.how h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.files .sub,.how .sub{color:var(--ink2);margin:0 0 16px}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fcard{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
+.fcard:hover{border-color:var(--accent)}
+.fcard .ext{flex:none;font:700 11px var(--mono);background:var(--accentSoft);color:var(--accent);border-radius:6px;padding:6px 7px;min-width:44px;text-align:center}
+.fcard b{display:block;font-size:14px}
+.fcard span{font-size:13px;color:var(--ink2)}
+.how{padding:8px 0 32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 46px;position:relative;background:var(--card);font-size:14px;color:var(--ink2)}
+.steps div b{color:var(--ink);display:block;margin-bottom:2px}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:6px;background:var(--accentSoft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
+footer.sfoot{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--ink3);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 12px;font:600 13px var(--font);color:var(--ink2);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accentSoft);color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1b1d21;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+code,pre{font-family:var(--mono);font-size:12.5px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;max-height:420px;margin:0;line-height:1.45}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.b-ok{background:var(--okSoft);color:var(--ok)}.b-warn{background:var(--warnSoft);color:var(--warn)}.b-bad{background:var(--badSoft);color:var(--bad)}.b-info{background:var(--accentSoft);color:var(--accent)}.b-mute{background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+@media (max-width:860px){.intro{grid-template-columns:1fr}.sbar nav a:not(.cta){display:none}h1{font-size:28px}}
+@media print{.sbar,.toast{display:none}}
+
+.sp{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sphead{display:flex;align-items:center;gap:16px;padding:12px 16px;background:#f3f2f1;border-bottom:1px solid var(--line)}
+.spsite{display:flex;align-items:center;gap:10px}
+.spsite b{display:block;font-size:15px}.spsite span{font-size:12px;color:var(--ink3)}
+.spicon{width:34px;height:34px;border-radius:6px;background:#2f6b4f;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.spsearch{margin-left:auto}
+.spsearch input{width:240px;max-width:40vw;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:14px var(--font)}
+.spbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.spbar select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:13px var(--font);background:#fff}
+.spgrow{flex:1}
+.sptitle{font-family:var(--display);font-size:20px;margin:14px 16px 8px;display:flex;align-items:center;gap:8px}
+.spout{padding:0 16px 12px;min-height:260px;overflow:auto}
+.spfoot{display:flex;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);flex-wrap:wrap}
+table.grid{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.grid th{text-align:left;font-weight:600;color:var(--ink2);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid td{padding:9px 10px;border-bottom:1px solid #edeef0;vertical-align:middle}
+.grid tr.item{cursor:pointer}
+.grid tr.item:hover td{background:#f6f8fa}
+.grid tr.blocked td{background:#fdf1f3}
+.grid tr.late td{background:#fff7ec}
+.grid tr.grp td{background:var(--bg2);font-weight:600;font-size:13px;cursor:default}
+.grid .t{font-weight:600;color:var(--ink)}
+.st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-notstarted{color:#4a5160;background:#f1f2f4}.st-inprogress{color:#0f6cbd;background:#e8f1fb}.st-inreview{color:#8a5a00;background:#fdf3e6}.st-blocked{color:#c4314b;background:#fbe9ec}.st-done{color:#107c41;background:#e7f4ec}
+.due{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.due.late{color:#c4314b;font-weight:600}
+.otag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:8px;color:#c4314b;background:#fbe9ec}
+.bar{display:flex;align-items:center;gap:8px}.bar i{display:block;width:90px;height:6px;border-radius:3px;background:#e1e4e8;overflow:hidden}.bar i b{display:block;height:100%;background:#0f6cbd}.bar i b.full{background:#107c41}.bar span{font-size:12px;color:var(--ink2)}
+.who{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.av{width:22px;height:22px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.pri-High{color:#c4314b;font-weight:600}.pri-Low{color:var(--ink3)}
+.empty{padding:40px;text-align:center;color:var(--ink3)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:10px;min-width:920px}
+.col{background:var(--bg2);border-radius:8px;padding:8px;min-height:200px}
+.col h4{margin:2px 4px 8px;font-size:13px;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.card:hover{border-color:var(--accent)}
+.card b{display:block;margin-bottom:4px;font-size:13.5px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;color:var(--ink2);gap:6px}
+.card .mv{display:flex;gap:4px;margin-top:6px}
+.card .mv button{border:1px solid var(--line);background:#fff;border-radius:5px;font-size:11px;padding:1px 6px;cursor:pointer}
+.tl{min-width:900px;font-size:13px}
+.tlhead,.tlrow{display:grid;grid-template-columns:230px 1fr;align-items:center}
+.tlhead{border-bottom:1px solid var(--line);color:var(--ink3);font-size:12px}
+.tlweeks{display:flex;position:relative;height:28px}.tlweeks span{flex:1;border-left:1px solid #edeef0;padding:6px 4px}
+.tlrow{border-bottom:1px solid #f0f1f3;height:34px;cursor:pointer}
+.tlrow:hover{background:#f6f8fa}
+.tlname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+.tltrack{position:relative;height:100%}
+.tlbar{position:absolute;top:8px;height:18px;border-radius:5px;font-size:11px;color:#fff;padding:1px 6px;white-space:nowrap;overflow:hidden}
+.tltoday{position:absolute;top:0;bottom:0;width:2px;background:#c4314b;opacity:.6}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;font-family:var(--display)}.kpi span{font-size:13px;color:var(--ink2)}
+.kpi.bad b{color:#c4314b}.kpi.ok b{color:#107c41}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sumbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.sumbox h4{margin:0 0 10px;font-size:14px}
+.hrow{display:grid;grid-template-columns:150px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.hrow i{height:10px;border-radius:5px;background:#e1e4e8;overflow:hidden;display:block}.hrow i b{display:block;height:100%}
+.panel{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:40;display:flex;justify-content:flex-end}
+.panel[hidden]{display:none}
+.pform{width:400px;max-width:100%;background:#fff;height:100%;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.phead{display:flex;align-items:center;justify-content:space-between}.phead h3{margin:0;font-size:18px}
+.x{border:0;background:none;font-size:24px;cursor:pointer;color:var(--ink2)}
+.pform label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)}
+.pform input,.pform select,.pform textarea{font:14px var(--font);padding:7px 9px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pbtns{display:flex;gap:8px;margin-top:6px}
+.btn.danger{color:#c4314b;border-color:#f1c3cc}
+.perr{color:#c4314b;font-size:13px;margin:0}
+.codepick{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+@media (max-width:860px){.sum{grid-template-columns:1fr 1fr}.sumgrid{grid-template-columns:1fr}.sphead{flex-wrap:wrap}.spsearch{margin-left:0}}
+
+</style>
+</head>
+<body>
+<header class="sbar"><div class="wrap">
+  <a class="mark" href="https://roziebuilt.com/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6cbd"/><rect x="7" y="17" width="5" height="8" rx="1.5" fill="#fff"/><rect x="13.5" y="12" width="5" height="13" rx="1.5" fill="#fff"/><rect x="20" y="7" width="5" height="18" rx="1.5" fill="#fff"/></svg>Rozie Built</a>
+  <span class="pill">Sample · made-up data</span>
+  <span class="sp"></span>
+  <nav><a href="https://roziebuilt.com/samples/">All samples</a><a href="https://roziebuilt.com/#work">Case studies</a><a class="cta" href="https://www.upwork.com/freelancers/~0140638d6d0ef50631">Hire me on Upwork</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <p class="kicker">Sample · Microsoft Lists / SharePoint</p>
+    <h1>A project tracker in Microsoft Lists that shows what's late at a glance</h1>
+    <p class="lede">Status pills, overdue dates in red, progress bars and blocked rows highlighted, all with list formatting JSON, so it runs in any SharePoint site with no extra licenses. Switch between the list, board, timeline and summary views below, add a task or change a status, and watch the views update.</p>
+  </div>
+  <div class="gets">
+    <h2>What the client gets</h2>
+    <ul>
+      <li>The list built in their site: columns, choices, required fields and defaults</li>
+      <li>Four views: Open items, By status, My items and Overdue</li>
+      <li>Column and row formatting JSON for status, due date and progress</li>
+      <li>A board and a timeline view set up in the list</li>
+      <li>A setup script, so the same tracker can be made again in another site</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" aria-label="Tracker preview">
+  <div class="stagehead"><h2>Try it</h2><span class="hint">Pick a view, filter by project, or click a row to edit it. Changes stay in this page only.</span></div>
+  <div class="sp">
+    <div class="sphead">
+      <div class="spsite"><span class="spicon">CR</span><div><b>Operations</b><span>Cedar Ridge Supply Co.</span></div></div>
+      <div class="spsearch"><input id="q" type="search" placeholder="Search this list" aria-label="Search this list"></div>
+    </div>
+    <div class="spbar">
+      <button class="btn sm primary" id="newBtn" type="button">+ New</button>
+      <select id="proj" aria-label="Filter by project"><option value="">All projects</option></select>
+      <span class="spgrow"></span>
+      <div class="seg" id="views" role="tablist" aria-label="Views">
+        <button type="button" data-v="open" class="on">Open items</button>
+        <button type="button" data-v="status">By status</button>
+        <button type="button" data-v="mine">My items</button>
+        <button type="button" data-v="overdue">Overdue</button>
+        <button type="button" data-v="board">Board</button>
+        <button type="button" data-v="timeline">Timeline</button>
+        <button type="button" data-v="summary">Summary</button>
+      </div>
+    </div>
+    <h3 class="sptitle">Project Tracker <span id="count" class="badge b-mute"></span></h3>
+    <div id="out" class="spout"></div>
+    <div class="spfoot"><button class="btn sm" id="reset" type="button">Reset sample data</button><span>"My items" shows tasks for Jordan Ellis, the signed-in person in this sample.</span></div>
+  </div>
+</section>
+
+<div class="panel" id="panel" hidden>
+  <form class="pform" id="pf" autocomplete="off">
+    <div class="phead"><h3 id="ptitle">New item</h3><button type="button" class="x" id="pclose" aria-label="Close">×</button></div>
+    <label>Title *<input name="title" required></label>
+    <label>Project *<select name="project"></select></label>
+    <div class="row2">
+      <label>Status *<select name="status"></select></label>
+      <label>Priority<select name="priority"></select></label>
+    </div>
+    <label>Assigned to<select name="owner"></select></label>
+    <div class="row2">
+      <label>Start<input type="date" name="start"></label>
+      <label>Due *<input type="date" name="due" required></label>
+    </div>
+    <label>Percent complete<input type="number" name="pct" min="0" max="100" step="5"></label>
+    <label>Notes<textarea name="notes" rows="3"></textarea></label>
+    <p class="perr" id="perr" hidden></p>
+    <div class="pbtns"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" id="pcancel">Cancel</button><span class="spgrow"></span><button class="btn danger" type="button" id="pdel" hidden>Delete</button></div>
+  </form>
+</div>
+
+<section class="files">
+  <h2>The real build files</h2>
+  <p class="sub">These are the files I'd hand over. The formatting JSON pastes into the list's column and view formatting panes, and the script builds the whole list.</p>
+  <div class="codepick">
+    <div class="seg" id="codeTabs">
+      <button type="button" data-f="status" class="on">Status column</button>
+      <button type="button" data-f="due">Due date column</button>
+      <button type="button" data-f="pct">Progress column</button>
+      <button type="button" data-f="row">Row highlight</button>
+    </div>
+    <button class="btn sm" id="copyJson" type="button">Copy JSON</button>
+  </div>
+  <pre class="code" id="code"></pre>
+  <div class="flist" style="margin-top:14px">
+    <a class="fcard" href="column-format-status.json" download><span class="ext">JSON</span><div><b>column-format-status.json</b><span>Colored status pills</span></div></a>
+    <a class="fcard" href="column-format-due-date.json" download><span class="ext">JSON</span><div><b>column-format-due-date.json</b><span>Red date and Overdue tag when late and not done</span></div></a>
+    <a class="fcard" href="column-format-percent.json" download><span class="ext">JSON</span><div><b>column-format-percent.json</b><span>Progress bar for percent complete</span></div></a>
+    <a class="fcard" href="row-format-blocked.json" download><span class="ext">JSON</span><div><b>row-format-blocked.json</b><span>Highlights blocked and overdue rows</span></div></a>
+    <a class="fcard" href="list-columns.csv" download><span class="ext">CSV</span><div><b>list-columns.csv</b><span>Column plan: names, types, choices, required</span></div></a>
+    <a class="fcard" href="create-tracker.ps1" download><span class="ext">PS1</span><div><b>create-tracker.ps1</b><span>PnP PowerShell script that builds the list, formatting and views</span></div></a>
+  </div>
+</section>
+
+<section class="how">
+  <h2>How it goes in</h2>
+  <p class="sub">Two ways: by hand in the browser, or with the script for repeat setups.</p>
+  <div class="steps">
+    <div><b>Make the list</b>In the SharePoint site, New &gt; List &gt; Blank list, then add the columns from the column plan, or run the setup script.</div>
+    <div><b>Format the columns</b>Column header &gt; Column settings &gt; Format this column &gt; Advanced mode, then paste each JSON file.</div>
+    <div><b>Add the views</b>Open items, By status, My items and Overdue, plus Board (group by Status) and Calendar or Timeline for dates.</div>
+    <div><b>Hand over</b>A short walkthrough for the team, and the files above so changes are easy later.</div>
+  </div>
+</section>
+
+</main>
+<footer class="sfoot"><div class="wrap">© 2026 Rozie Built · Robert “Rozie” Rosado, Microsoft 365 and Power Platform developer · roziebuilt.com<br>“Cedar Ridge Supply Co.” and every name, number and address in this sample are made up for demonstration.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1900)}
+</script>
+<script>
+window.FMT={"status": "{\n  \"$schema\": \"https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json\",\n  \"elmType\": \"div\",\n  \"style\": { \"display\": \"flex\", \"align-items\": \"center\", \"height\": \"100%\" },\n  \"children\": [\n    {\n      \"elmType\": \"span\",\n      \"txtContent\": \"@currentField\",\n      \"style\": {\n        \"padding\": \"2px 10px\",\n        \"border-radius\": \"12px\",\n        \"font-size\": \"12px\",\n        \"font-weight\": \"600\",\n        \"white-space\": \"nowrap\",\n        \"color\": \"=if(@currentField == 'Done', '#107c41', if(@currentField == 'Blocked', '#c4314b', if(@currentField == 'In progress', '#0f6cbd', if(@currentField == 'In review', '#8a5a00', '#4a5160'))))\",\n        \"background-color\": \"=if(@currentField == 'Done', '#e7f4ec', if(@currentField == 'Blocked', '#fbe9ec', if(@currentField == 'In progress', '#e8f1fb', if(@currentField == 'In review', '#fdf3e6', '#f1f2f4'))))\"\n      }\n    }\n  ]\n}\n", "due": "{\n  \"$schema\": \"https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json\",\n  \"elmType\": \"div\",\n  \"style\": { \"display\": \"flex\", \"align-items\": \"center\", \"gap\": \"6px\" },\n  \"children\": [\n    {\n      \"elmType\": \"span\",\n      \"txtContent\": \"=if(@currentField == '', '', toLocaleDateString(@currentField))\",\n      \"style\": {\n        \"color\": \"=if(@currentField != '' && @currentField < @now && [$Status] != 'Done', '#c4314b', '')\",\n        \"font-weight\": \"=if(@currentField != '' && @currentField < @now && [$Status] != 'Done', '600', '')\"\n      }\n    },\n    {\n      \"elmType\": \"span\",\n      \"txtContent\": \"Overdue\",\n      \"style\": {\n        \"display\": \"=if(@currentField != '' && @currentField < @now && [$Status] != 'Done', 'inline-block', 'none')\",\n        \"font-size\": \"11px\",\n        \"font-weight\": \"600\",\n        \"padding\": \"1px 6px\",\n        \"border-radius\": \"8px\",\n        \"color\": \"#c4314b\",\n        \"background-color\": \"#fbe9ec\"\n      }\n    }\n  ]\n}\n", "pct": "{\n  \"$schema\": \"https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json\",\n  \"elmType\": \"div\",\n  \"style\": { \"display\": \"flex\", \"align-items\": \"center\", \"gap\": \"8px\", \"width\": \"100%\" },\n  \"children\": [\n    {\n      \"elmType\": \"div\",\n      \"style\": { \"flex\": \"1\", \"height\": \"6px\", \"border-radius\": \"3px\", \"background-color\": \"#e1e4e8\", \"overflow\": \"hidden\", \"max-width\": \"110px\" },\n      \"children\": [\n        {\n          \"elmType\": \"div\",\n          \"style\": {\n            \"height\": \"100%\",\n            \"width\": \"=if(@currentField > 100, '100%', toString(@currentField) + '%')\",\n            \"background-color\": \"=if(@currentField >= 100, '#107c41', '#0f6cbd')\"\n          }\n        }\n      ]\n    },\n    { \"elmType\": \"span\", \"txtContent\": \"=toString(@currentField) + '%'\", \"style\": { \"font-size\": \"12px\", \"color\": \"#4a5160\" } }\n  ]\n}\n", "row": "{\n  \"$schema\": \"https://developer.microsoft.com/json-schemas/sp/v2/row-formatting.schema.json\",\n  \"additionalRowClass\": \"=if([$Status] == 'Blocked', 'sp-field-severity--blocked', if([$Due] != '' && [$Due] < @now && [$Status] != 'Done', 'sp-field-severity--severeWarning', ''))\"\n}\n"};
+
+</script>
+<script>
+(function(){
+const STATUSES=['Not started','In progress','In review','Blocked','Done'];
+const PRIS=['High','Medium','Low'];
+const PROJECTS=['Warehouse move','Point-of-sale rollout','Website refresh'];
+const PEOPLE={'Jordan Ellis':'#2f6b4f','Priya Shah':'#0f6cbd','Marcus Lee':'#8a3b12','Dana Ortiz':'#5b3fa0','Sam Rivera':'#1b6f7a'};
+const ME='Jordan Ellis';
+const DAY=864e5;
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const rel=n=>iso(today.getTime()+n*DAY);
+const parse=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+// title, project, status, priority, owner, start offset, due offset, pct
+const SEED=[
+['Sign new warehouse lease','Warehouse move','Done','High','Jordan Ellis',-40,-25,100],
+['Pick a moving company','Warehouse move','Done','Medium','Dana Ortiz',-30,-14,100],
+['Plan rack layout for the new space','Warehouse move','In review','High','Marcus Lee',-18,2,80],
+['Order shelving and pallet racks','Warehouse move','Blocked','High','Marcus Lee',-10,-2,30],
+['Move inventory counts to new bins','Warehouse move','Not started','Medium','Dana Ortiz',6,20,0],
+['Forklift safety refresher for crew','Warehouse move','In progress','Medium','Jordan Ellis',-5,4,40],
+['Choose point-of-sale hardware','Point-of-sale rollout','Done','High','Priya Shah',-35,-20,100],
+['Load product catalog and prices','Point-of-sale rollout','In progress','High','Priya Shah',-12,-3,65],
+['Train front counter staff','Point-of-sale rollout','Not started','Medium','Sam Rivera',8,15,0],
+['Test card reader at both counters','Point-of-sale rollout','In progress','High','Jordan Ellis',-4,3,50],
+['Go-live weekend support plan','Point-of-sale rollout','Not started','Low','Jordan Ellis',12,24,0],
+['Write new product category pages','Website refresh','In progress','Medium','Sam Rivera',-9,7,55],
+['Photograph top 40 products','Website refresh','Blocked','Medium','Dana Ortiz',-14,-5,20],
+['Update store hours and contact page','Website refresh','Done','Low','Sam Rivera',-8,-6,100],
+['Review site on phones and tablets','Website refresh','Not started','Medium','Priya Shah',10,18,0],
+['Approve final homepage design','Website refresh','In review','High','Jordan Ellis',-3,1,90]
+];
+const seed=()=>SEED.map((r,i)=>({id:i+1,title:r[0],project:r[1],status:r[2],priority:r[3],owner:r[4],start:rel(r[5]),due:rel(r[6]),pct:r[7],notes:''}));
+let items=seed(),nextId=items.length+1,view='open';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cls=s=>'st-'+s.toLowerCase().replace(/\s+/g,'');
+const isLate=it=>it.status!=='Done'&&it.due&&parse(it.due)<today;
+const fmtD=s=>{const d=parse(s);return d?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):''};
+const initials=n=>n.split(' ').map(p=>p[0]).join('');
+const who=n=>n?'<span class="who"><span class="av" style="background:'+(PEOPLE[n]||'#6b7280')+'">'+esc(initials(n))+'</span>'+esc(n)+'</span>':'';
+const pill=s=>'<span class="st '+cls(s)+'">'+esc(s)+'</span>';
+const due=it=>'<span class="due'+(isLate(it)?' late':'')+'">'+esc(fmtD(it.due))+(isLate(it)?'<span class="otag">Overdue</span>':'')+'</span>';
+const bar=p=>'<span class="bar"><i><b class="'+(p>=100?'full':'')+'" style="width:'+Math.min(100,p||0)+'%"></b></i><span>'+(p||0)+'%</span></span>';
+
+function filtered(){
+  const q=$('q').value.trim().toLowerCase(),p=$('proj').value;
+  return items.filter(it=>(!p||it.project===p)&&(!q||(it.title+' '+it.owner+' '+it.project+' '+it.notes).toLowerCase().includes(q)));
+}
+const byDue=(a,b)=>(a.due||'9').localeCompare(b.due||'9');
+function rowHtml(it){
+  return '<tr class="item'+(it.status==='Blocked'?' blocked':isLate(it)?' late':'')+'" data-id="'+it.id+'"><td class="t">'+esc(it.title)+'</td><td>'+esc(it.project)+'</td><td>'+pill(it.status)+'</td><td class="pri-'+esc(it.priority)+'">'+esc(it.priority)+'</td><td>'+who(it.owner)+'</td><td>'+due(it)+'</td><td>'+bar(it.pct)+'</td></tr>';
+}
+const HEAD='<thead><tr><th>Title</th><th>Project</th><th>Status</th><th>Priority</th><th>Assigned to</th><th>Due</th><th>Percent complete</th></tr></thead>';
+function table(list,group){
+  if(!list.length)return '<div class="empty">No items match this view.</div>';
+  let body='';
+  if(group){STATUSES.forEach(s=>{const g=list.filter(i=>i.status===s).sort(byDue);if(g.length)body+='<tr class="grp"><td colspan="7">Status: '+esc(s)+' ('+g.length+')</td></tr>'+g.map(rowHtml).join('')});}
+  else body=list.slice().sort(byDue).map(rowHtml).join('');
+  return '<table class="grid">'+HEAD+'<tbody>'+body+'</tbody></table>';
+}
+function board(list){
+  return '<div class="board">'+STATUSES.map((s,si)=>{const g=list.filter(i=>i.status===s).sort(byDue);
+    return '<div class="col" data-s="'+esc(s)+'"><h4>'+pill(s)+'<span>'+g.length+'</span></h4>'+g.map(it=>'<div class="card" data-id="'+it.id+'"><b>'+esc(it.title)+'</b><div class="meta">'+who(it.owner)+due(it)+'</div><div class="mv">'+(si>0?'<button type="button" data-mv="-1" data-id="'+it.id+'" aria-label="Move left">◀</button>':'')+(si<STATUSES.length-1?'<button type="button" data-mv="1" data-id="'+it.id+'" aria-label="Move right">▶</button>':'')+'</div></div>').join('')+'</div>'}).join('')+'</div>';
+}
+function timeline(list){
+  const l=list.filter(i=>i.start&&i.due).sort((a,b)=>a.start.localeCompare(b.start));
+  if(!l.length)return '<div class="empty">No items with start and due dates.</div>';
+  let min=Math.min(...l.map(i=>parse(i.start).getTime()),today.getTime()-7*DAY),max=Math.max(...l.map(i=>parse(i.due).getTime()),today.getTime()+7*DAY);
+  const d0=new Date(min);d0.setDate(d0.getDate()-d0.getDay());min=d0.getTime();
+  const weeks=Math.ceil((max-min)/(7*DAY))+1;max=min+weeks*7*DAY;
+  const pos=t=>((t-min)/(max-min)*100).toFixed(2)+'%';
+  const color={'Not started':'#8a8f98','In progress':'#0f6cbd','In review':'#b07a10','Blocked':'#c4314b','Done':'#107c41'};
+  let h='<div class="tl"><div class="tlhead"><div>Task</div><div class="tlweeks">';
+  for(let w=0;w<weeks;w++)h+='<span>'+esc(new Date(min+w*7*DAY).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</span>';
+  h+='</div></div>';
+  l.forEach(it=>{const s=parse(it.start).getTime(),e=parse(it.due).getTime()+DAY;
+    h+='<div class="tlrow" data-id="'+it.id+'"><div class="tlname">'+esc(it.title)+'</div><div class="tltrack"><div class="tltoday" style="left:'+pos(today.getTime())+'"></div><div class="tlbar" style="left:'+pos(s)+';width:calc('+pos(e)+' - '+pos(s)+');background:'+color[it.status]+'" title="'+esc(it.status)+'">'+esc(it.owner.split(' ')[0])+'</div></div></div>'});
+  return h+'</div>';
+}
+function summary(list){
+  const open=list.filter(i=>i.status!=='Done'),late=list.filter(isLate),blocked=list.filter(i=>i.status==='Blocked'),done=list.filter(i=>i.status==='Done');
+  const week=open.filter(i=>{const d=parse(i.due);return d>=today&&d<=new Date(today.getTime()+7*DAY)});
+  const hb=(label,n,tot,c)=>'<div class="hrow"><span>'+label+'</span><i><b style="width:'+(tot?n/tot*100:0)+'%;background:'+c+'"></b></i><span>'+n+'</span></div>';
+  let h='<div class="sum"><div class="kpi"><b>'+open.length+'</b><span>Open items</span></div><div class="kpi bad"><b>'+late.length+'</b><span>Overdue</span></div><div class="kpi bad"><b>'+blocked.length+'</b><span>Blocked</span></div><div class="kpi ok"><b>'+done.length+'</b><span>Done</span></div></div><div class="sumgrid"><div class="sumbox"><h4>By project (open / total)</h4>';
+  PROJECTS.forEach(p=>{const all=list.filter(i=>i.project===p);h+=hb(p,all.filter(i=>i.status!=='Done').length,all.length,'#0f6cbd')});
+  h+='</div><div class="sumbox"><h4>Open items by person</h4>';
+  Object.keys(PEOPLE).forEach(n=>h+=hb(n,open.filter(i=>i.owner===n).length,Math.max(1,open.length),PEOPLE[n]));
+  h+='</div><div class="sumbox" style="grid-column:1/-1"><h4>Due in the next 7 days</h4>'+(week.length?table(week):'<div class="empty">Nothing due this week.</div>')+'</div></div>';
+  return h;
+}
+function render(){
+  let list=filtered(),h;
+  if(view==='open')h=table(list.filter(i=>i.status!=='Done'));
+  else if(view==='status')h=table(list,true);
+  else if(view==='mine')h=table(list.filter(i=>i.owner===ME&&i.status!=='Done'));
+  else if(view==='overdue')h=table(list.filter(isLate));
+  else if(view==='board')h=board(list);
+  else if(view==='timeline')h=timeline(list);
+  else h=summary(list);
+  $('out').innerHTML=h;
+  $('count').textContent=items.length+' items';
+}
+// panel
+const pf=$('pf');let editing=null;
+function fillSel(sel,opts,blank){sel.innerHTML=(blank?'<option value="">Unassigned</option>':'')+opts.map(o=>'<option>'+esc(o)+'</option>').join('')}
+fillSel(pf.elements.project,PROJECTS);fillSel(pf.elements.status,STATUSES);fillSel(pf.elements.priority,PRIS);fillSel(pf.elements.owner,Object.keys(PEOPLE),true);
+PROJECTS.forEach(p=>{const o=document.createElement('option');o.textContent=p;$('proj').appendChild(o)});
+function openPanel(it){
+  editing=it||null;$('ptitle').textContent=it?'Edit item':'New item';$('pdel').hidden=!it;$('perr').hidden=true;
+  const v=it||{title:'',project:$('proj').value||PROJECTS[0],status:'Not started',priority:'Medium',owner:'',start:rel(0),due:'',pct:0,notes:''};
+  ['title','project','status','priority','owner','start','due','pct','notes'].forEach(k=>pf.elements[k].value=v[k]==null?'':v[k]);
+  $('panel').hidden=false;pf.elements.title.focus();
+}
+const closePanel=()=>{$('panel').hidden=true;editing=null};
+pf.addEventListener('submit',e=>{e.preventDefault();
+  const g=k=>pf.elements[k].value.trim();
+  const err=!g('title')?'Title is required.':!g('due')?'Due is required.':(g('start')&&g('start')>g('due'))?'Due must be on or after Start.':'';
+  if(err){$('perr').textContent=err;$('perr').hidden=false;return}
+  let pct=Math.max(0,Math.min(100,parseInt(g('pct'),10)||0));
+  if(g('status')==='Done')pct=100;
+  const data={title:g('title'),project:g('project'),status:g('status'),priority:g('priority'),owner:g('owner'),start:g('start'),due:g('due'),pct,notes:g('notes')};
+  if(editing){Object.assign(editing,data);toast('Item updated')}else{items.push(Object.assign({id:nextId++},data));toast('Item added')}
+  closePanel();render();
+});
+$('pclose').onclick=$('pcancel').onclick=closePanel;
+$('panel').addEventListener('click',e=>{if(e.target===$('panel'))closePanel()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden)closePanel()});
+$('pdel').onclick=()=>{if(!editing)return;items=items.filter(i=>i!==editing);closePanel();render();toast('Item deleted')};
+$('newBtn').onclick=()=>openPanel();
+$('out').addEventListener('click',e=>{
+  const mv=e.target.closest('button[data-mv]');
+  if(mv){const it=items.find(i=>i.id==mv.dataset.id),si=STATUSES.indexOf(it.status)+Number(mv.dataset.mv);it.status=STATUSES[si];if(it.status==='Done')it.pct=100;render();toast('Moved to '+it.status);return}
+  const r=e.target.closest('[data-id]');if(r){openPanel(items.find(i=>i.id==r.dataset.id))}
+});
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;[...$('views').children].forEach(x=>x.classList.toggle('on',x===b));render()});
+$('q').addEventListener('input',render);$('proj').addEventListener('change',render);
+$('reset').onclick=()=>{items=seed();nextId=items.length+1;render();toast('Sample data reset')};
+// code viewer
+let cur='status';
+const showCode=()=>{$('code').textContent=(window.FMT||{})[cur]||''};
+$('codeTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;[...$('codeTabs').children].forEach(x=>x.classList.toggle('on',x===b));showCode()});
+$('copyJson').onclick=async()=>{const t=$('code').textContent;try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('JSON copied')};
+showCode();render();
+window.__tracker={get items(){return items},isLate};
+})();
+
+</script>
+
+</body>
+</html>

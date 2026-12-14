@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Copilot Studio helpdesk agent in Teams · Rozie Built sample</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An IT and HR helpdesk agent for Microsoft Teams that answers from the company&#x27;s SharePoint pages with sources, walks people through common fixes, opens tickets through Power Automate and hands off to a person.">
+<link rel="canonical" href="https://roziebuilt.com/samples/copilot-agent/">
+<meta property="og:title" content="Copilot Studio helpdesk agent in Teams · Rozie Built sample">
+<meta property="og:description" content="An IT and HR helpdesk agent for Microsoft Teams that answers from the company&#x27;s SharePoint pages with sources, walks people through common fixes, opens tickets through Power Automate and hands off to a person.">
+<meta name="theme-color" content="#0f6cbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6cbd'/%3E%3Crect x='7' y='17' width='5' height='8' rx='1.5' fill='%23fff'/%3E%3Crect x='13.5' y='12' width='5' height='13' rx='1.5' fill='%23fff'/%3E%3Crect x='20' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--bg2:#f5f6f8;--card:#fff;--line:#e1e4e8;--ink:#1b1d21;--ink2:#4a5160;--ink3:#6b7280;--accent:#0f6cbd;--accentInk:#fff;--accentSoft:#e8f1fb;--ok:#107c41;--okSoft:#e7f4ec;--warn:#b45309;--warnSoft:#fdf3e6;--bad:#c4314b;--badSoft:#fbe9ec;--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sbar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
+.sbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.mark svg{width:26px;height:26px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--warnSoft);color:var(--warn)}
+.sbar .sp{flex:1}
+.sbar nav a{color:var(--ink2);text-decoration:none;font-size:14px;margin-left:18px}
+.sbar nav a:hover{color:var(--ink)}
+.sbar nav a.cta{background:var(--accent);color:var(--accentInk);padding:6px 12px;border-radius:6px;font-weight:600}
+.intro{padding:36px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.kicker{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 8px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink2);margin:0}
+.gets{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gets h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.gets ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
+.gets li{margin:3px 0}
+.stage{margin:28px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.stagehead{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.stagehead h2{font-size:16px;margin:0}
+.stagehead .hint{font-size:13px;color:var(--ink3)}
+.files{padding:8px 0 40px}
+.files h2,.how h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.files .sub,.how .sub{color:var(--ink2);margin:0 0 16px}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fcard{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
+.fcard:hover{border-color:var(--accent)}
+.fcard .ext{flex:none;font:700 11px var(--mono);background:var(--accentSoft);color:var(--accent);border-radius:6px;padding:6px 7px;min-width:44px;text-align:center}
+.fcard b{display:block;font-size:14px}
+.fcard span{font-size:13px;color:var(--ink2)}
+.how{padding:8px 0 32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 46px;position:relative;background:var(--card);font-size:14px;color:var(--ink2)}
+.steps div b{color:var(--ink);display:block;margin-bottom:2px}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:6px;background:var(--accentSoft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
+footer.sfoot{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--ink3);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 12px;font:600 13px var(--font);color:var(--ink2);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accentSoft);color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1b1d21;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+code,pre{font-family:var(--mono);font-size:12.5px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;max-height:420px;margin:0;line-height:1.45}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.b-ok{background:var(--okSoft);color:var(--ok)}.b-warn{background:var(--warnSoft);color:var(--warn)}.b-bad{background:var(--badSoft);color:var(--bad)}.b-info{background:var(--accentSoft);color:var(--accent)}.b-mute{background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+@media (max-width:860px){.intro{grid-template-columns:1fr}.sbar nav a:not(.cta){display:none}h1{font-size:28px}}
+@media print{.sbar,.toast{display:none}}
+
+.grow{flex:1}
+.ca{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.chat{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;height:600px;overflow:hidden}
+.chead{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:#f5f5fb}
+.chead b{display:block;font-size:14.5px}.chead span{font-size:12px;color:var(--ink3)}
+.bot{width:34px;height:34px;border-radius:8px;background:#464775;color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fafafa}
+.m{max-width:85%;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.45}
+.m.u{align-self:flex-end;background:#e8ebfa;color:#1b1d21}
+.m.b{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.m.b ol{margin:6px 0 0;padding-left:20px}.m.b li{margin:2px 0}
+.cite{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:12px;background:#f1f2f4;border-radius:6px;padding:3px 8px;color:var(--ink2)}
+.cite b{color:#464775}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opts button{border:1px solid #c5c6e0;background:#fff;color:#464775;border-radius:16px;padding:4px 11px;font:600 13px var(--font);cursor:pointer}
+.opts button:hover{background:#f0f0f7}
+.tk{margin-top:8px;border:1px solid #d6d6e6;border-radius:8px;padding:8px 10px;font-size:13px}.tk b{color:#107c41}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid var(--line)}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 10px;font:13px var(--font);cursor:pointer;color:var(--ink2)}
+.chips button:hover{border-color:#464775;color:#464775}
+.compose{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.compose input{flex:1;font:14px var(--font);padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.why{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.whead{margin-bottom:10px}
+.muted{color:var(--ink3);font-size:13.5px;margin:0}
+.wrow{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:13.5px;margin:0 0 6px}
+.wrow dt{color:var(--ink3)}.wrow dd{margin:0}
+.kind{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.k-topic{background:#e8f1fb;color:#0f6cbd}.k-gen{background:#f0ecfa;color:#5b3fa0}.k-flow{background:#e7f4ec;color:#107c41}.k-fall{background:#fdf3e6;color:#8a5a00}.k-hand{background:#fbe9ec;color:#c4314b}
+.whist{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--ink2)}
+.whist div{padding:2px 0}
+@media (max-width:900px){.ca{grid-template-columns:1fr}.chat{height:520px}}
+
+</style>
+</head>
+<body>
+<header class="sbar"><div class="wrap">
+  <a class="mark" href="https://roziebuilt.com/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6cbd"/><rect x="7" y="17" width="5" height="8" rx="1.5" fill="#fff"/><rect x="13.5" y="12" width="5" height="13" rx="1.5" fill="#fff"/><rect x="20" y="7" width="5" height="18" rx="1.5" fill="#fff"/></svg>Rozie Built</a>
+  <span class="pill">Sample · made-up data</span>
+  <span class="sp"></span>
+  <nav><a href="https://roziebuilt.com/samples/">All samples</a><a href="https://roziebuilt.com/#work">Case studies</a><a class="cta" href="https://www.upwork.com/freelancers/~0140638d6d0ef50631">Hire me on Upwork</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <p class="kicker">Sample · Copilot Studio agent</p>
+    <h1>A helpdesk agent in Teams that answers from your own SharePoint pages</h1>
+    <p class="lede">Staff ask in Teams and get a short answer with the page it came from. Common fixes follow set steps, real problems become tickets through Power Automate, and "talk to a person" goes straight to the helpdesk channel. Try the chat below. The panel on the right shows what answered each question. This preview is scripted so it works without a sign-in; the real agent runs in Copilot Studio.</p>
+  </div>
+  <div class="gets">
+    <h2>What the client gets</h2>
+    <ul>
+      <li>The agent in Copilot Studio, published to Teams for their staff</li>
+      <li>Answers grounded in their IT and HR SharePoint sites, with sources</li>
+      <li>Topics for the most common requests, written to their wording</li>
+      <li>A ticket flow into a SharePoint list, with a Teams alert to the helpdesk</li>
+      <li>A design document and a test list, so changes are easy to check</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" aria-label="Agent preview">
+  <div class="stagehead"><h2>Try it</h2><span class="hint">Tap a suggestion or type a question.</span><span class="grow"></span><button type="button" class="btn sm" id="reset">Start over</button></div>
+  <div class="ca">
+    <div class="chat">
+      <div class="chead"><span class="bot">HD</span><div><b>Cedar Ridge Helpdesk</b><span>Agent · IT and HR</span></div></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="compose" id="cf" autocomplete="off"><input id="ci" placeholder="Type a question" aria-label="Type a question"><button class="btn primary sm" type="submit">Send</button></form>
+    </div>
+    <aside class="why">
+      <div class="whead"><b>Behind the answer</b></div>
+      <div id="why"><p class="muted">Ask something to see whether a topic, a knowledge page or a flow answered it.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="files">
+  <h2>The real build files</h2>
+  <p class="sub">The design document covers the agent's instructions, knowledge sources, topics, ticket flow, security settings and test questions.</p>
+  <div class="flist">
+    <a class="fcard" href="agent-design.md" download><span class="ext">MD</span><div><b>agent-design.md</b><span>Instructions, knowledge, topics, flow, security, tests</span></div></a>
+    <a class="fcard" href="topic-create-ticket.yaml" download><span class="ext">YAML</span><div><b>topic-create-ticket.yaml</b><span>The ticket topic in Copilot Studio's code view</span></div></a>
+    <a class="fcard" href="helpdesk-tickets-columns.csv" download><span class="ext">CSV</span><div><b>helpdesk-tickets-columns.csv</b><span>Helpdesk Tickets list columns</span></div></a>
+  </div>
+</section>
+
+<section class="how">
+  <h2>How it goes in</h2>
+  <p class="sub">Licensing comes first: Copilot Studio needs a license or pay-as-you-go messages in the tenant.</p>
+  <div class="steps">
+    <div><b>Pick the questions</b>The 10 to 20 questions the helpdesk gets most, and the pages that answer them.</div>
+    <div><b>Clean the pages</b>Short, current how-to pages give short, correct answers.</div>
+    <div><b>Build and test</b>Knowledge, topics, the ticket flow and handoff, checked against the test list.</div>
+    <div><b>Publish to Teams</b>Roll out to a pilot group, review the analytics, then everyone.</div>
+  </div>
+</section>
+
+</main>
+<footer class="sfoot"><div class="wrap">© 2026 Rozie Built · Robert “Rozie” Rosado, Microsoft 365 and Power Platform developer · roziebuilt.com<br>“Cedar Ridge Supply Co.” and every name, number and address in this sample are made up for demonstration.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1900)}
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SUGG=['I forgot my password','How many vacation days do I get?','My laptop screen is cracked','Is the office open on Dec 24?',"What's the wifi password at the Bend store?",'Can I talk to someone?'];
+const SRC={handbook:'Employee handbook 2027, section 4.2 · HR site',holidays:'Holiday schedule · HR site',printer:'Printing at the warehouse · IT help site',pw:'Reset your password · IT help site',vpn:'Connect to the VPN · IT help site'};
+let pending=null,ticket=1041,hist=[];
+const RULES=[
+ {re:/\b(pay|salary|paycheck|medical|doctor|harass|complaint)\b/i,fn:()=>({kind:'hand',label:'Sensitive HR topic',why:{'Rule':'Agent instructions: pay, medical and personal HR matters go to HR','Action':'Offers a private handoff to HR'},html:"That's best handled by HR directly, so it stays private. Want me to ask Dana Ortiz in HR to message you in Teams?",opts:['Yes, ask HR','No thanks']})},
+ {re:/wi-?fi/i,fn:()=>fallback()},
+ {re:/(password|locked out|log ?in|sign ?in)/i,fn:()=>({kind:'topic',label:'Topic: Password reset',why:{'Trigger':'"forgot my password"','Knowledge':SRC.pw},html:'You can reset it yourself in about two minutes:<ol><li>On your phone or another computer, go to aka.ms/sspr</li><li>Enter your work email and the code sent to your phone</li><li>Choose a new password, then sign in again on your laptop</li></ol>',cite:SRC.pw,opts:['That worked','Still locked out']})},
+ {re:/still locked out|didn.?t work/i,fn:()=>startTicket('Access','Still locked out after a self-service reset')},
+ {re:/\bvpn\b|from home/i,fn:()=>({kind:'topic',label:'Topic: VPN not connecting',why:{'Trigger':'"VPN won\'t connect"','Knowledge':SRC.vpn},html:'Try these three checks:<ol><li>Make sure you are online (open any website)</li><li>Quit the VPN app fully and open it again</li><li>Restart the laptop, then connect before opening Teams</li></ol>',cite:SRC.vpn,opts:['Fixed','Open a ticket']})},
+ {re:/(laptop|monitor|screen|keyboard|mouse|new phone|device|cracked|broken)/i,fn:()=>{pending={k:'device'};return{kind:'topic',label:'Topic: Request a new device',why:{'Trigger':'"broken monitor", "need a new laptop"','Next':'Collects device type and reason, then calls the ticket flow'},html:"Sorry about that. Which device is it?",opts:['Laptop','Monitor','Phone','Something else']}}},
+ {re:/(vacation|time off|pto|days off|leave)/i,fn:()=>({kind:'gen',label:'Generative answer from knowledge',why:{'Searched':'IT help site, HR site','Used':SRC.handbook},html:'Full-time staff earn <b>80 hours (10 days)</b> of vacation a year, added each pay period. After three years it goes up to 120 hours. You can carry over up to 40 hours into the next year. Requests go through the Time Off app.',cite:SRC.handbook})},
+ {re:/(holiday|dec(ember)? ?2[45]|christmas|new year|closed|open on)/i,fn:()=>({kind:'gen',label:'Generative answer from knowledge',why:{'Searched':'IT help site, HR site','Used':SRC.holidays},html:'On Dec 24 the office and stores are open until <b>12:00 PM</b>. Everything is closed Dec 25 and Jan 1. The warehouse keeps a small crew on Dec 26 for deliveries.',cite:SRC.holidays})},
+ {re:/(print|printer|scanner)/i,fn:()=>({kind:'gen',label:'Generative answer from knowledge',why:{'Searched':'IT help site','Used':SRC.printer},html:'Warehouse printers are named WH-PRINT-1 and WH-PRINT-2. If yours is missing, open Settings, then Printers, then Add device, and pick it from the list. Labels print from the shipping desk printer only.',cite:SRC.printer,opts:['Open a ticket']})},
+ {re:/(ticket|report a problem|need it|help from it|open a request)/i,fn:()=>{pending={k:'cat'};return{kind:'topic',label:'Topic: Create a ticket',why:{'Trigger':'"open a ticket"','Next':'Asks category and details, then calls the ticket flow'},html:'Sure. What do you need help with?',opts:['Laptop or computer','Email or Teams','Printer or scanner','Access to a site or app']}}},
+ {re:/(person|human|someone|agent please|real person|talk to)/i,fn:()=>({kind:'hand',label:'Topic: Talk to a person',why:{'Trigger':'"talk to someone"','Action':'Posts this chat to the Helpdesk channel in Teams'},html:"I've shared this chat with the helpdesk team in Teams. Marcus or Priya will message you here, usually within 30 minutes during business hours (7 AM to 5 PM)."})},
+ {re:/^(yes, ask hr)$/i,fn:()=>({kind:'hand',label:'Handoff to HR',why:{'Action':'Sends a private Teams message to HR with your name only'},html:'Done. Dana Ortiz in HR will message you privately in Teams.'})},
+ {re:/^(that worked|fixed|no thanks)$/i,fn:()=>({kind:'topic',label:'Topic: Goodbye',why:{'Trigger':'Confirmation','Next':'Asks for a rating (stored in analytics)'},html:'Glad that helped. Was this answer useful?',opts:['👍 Yes','👎 No']})},
+ {re:/(yes|no)$/i,fn:()=>({kind:'topic',label:'Topic: Goodbye',why:{'Saved':'Rating stored in Copilot Studio analytics'},html:'Thanks for letting me know.'})}
+];
+const fallback=()=>({kind:'fall',label:'Fallback: no answer found',why:{'Searched':'IT help site, HR site','Result':'No page covers this, so the agent does not guess'},html:"I couldn't find that on the IT or HR sites, so I don't want to guess. Want me to open a ticket so someone can answer it?",opts:['Open a ticket','No thanks']});
+function startTicket(cat,details){const n='HD-'+(++ticket);return{kind:'flow',label:'Action: Create helpdesk ticket',why:{'Flow inputs':'Category: '+cat+'; Details: '+details,'Flow steps':'Create item in Helpdesk Tickets, post in the Helpdesk channel','Returned':n},html:'Your ticket is open.<div class="tk"><b>'+n+'</b> · '+esc(cat)+'<br>'+esc(details)+'</div>IT will reply to you in Teams within one business day.'}}
+function answer(text){
+  if(pending){
+    const p=pending;
+    if(p.k==='device'){pending={k:'reason',dev:text};return{kind:'topic',label:'Topic: Request a new device',why:{'Saved':'Topic.Device = '+text,'Next':'Ask for the reason'},html:'Got it, a '+esc(text.toLowerCase())+'. What happened to it, in a sentence?'}}
+    if(p.k==='reason'){pending=null;return startTicket('New device: '+p.dev,text)}
+    if(p.k==='cat'){pending={k:'details',cat:text};return{kind:'topic',label:'Topic: Create a ticket',why:{'Saved':'Topic.Category = '+text,'Next':'Ask for details'},html:"Tell me what's happening in a sentence or two."}}
+    if(p.k==='details'){pending=null;return startTicket(p.cat,text)}
+  }
+  if(/^open a ticket$/i.test(text)){pending={k:'details',cat:'General'};return{kind:'topic',label:'Topic: Create a ticket',why:{'Trigger':'"open a ticket"','Next':'Ask for details'},html:"Sure. Tell me what's happening in a sentence or two."}}
+  for(const r of RULES)if(r.re.test(text))return r.fn();
+  return fallback();
+}
+const KC={topic:'k-topic',gen:'k-gen',flow:'k-flow',fall:'k-fall',hand:'k-hand'};
+function add(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=1e6;return d}
+function ask(text){
+  text=String(text||'').trim();if(!text)return;
+  [...document.querySelectorAll('.m .opts')].forEach(o=>o.remove());
+  add('u',esc(text));
+  const a=answer(text);
+  add('b',a.html+(a.cite?'<div><span class="cite">Source: <b>'+esc(a.cite)+'</b></span></div>':'')+(a.opts?'<div class="opts">'+a.opts.map(o=>'<button type="button">'+esc(o)+'</button>').join('')+'</div>':''));
+  hist.unshift(a.label);
+  $('why').innerHTML='<span class="kind '+KC[a.kind]+'">'+esc(a.label)+'</span><dl class="wrow">'+Object.entries(a.why).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><div class="whist"><b>This conversation</b>'+hist.map(h=>'<div>'+esc(h)+'</div>').join('')+'</div>';
+}
+function start(){pending=null;ticket=1041;hist=[];$('msgs').innerHTML='';$('why').innerHTML='<p class="muted">Ask something to see whether a topic, a knowledge page or a flow answered it.</p>';
+  add('b',"Hi Jordan, I'm the Cedar Ridge helpdesk agent. I can answer IT and HR questions from our SharePoint sites, walk you through common fixes, or open a ticket. What do you need?")}
+$('chips').innerHTML=SUGG.map(s=>'<button type="button">'+esc(s)+'</button>').join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+$('msgs').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b)ask(b.textContent)});
+$('cf').addEventListener('submit',e=>{e.preventDefault();ask($('ci').value);$('ci').value=''});
+$('reset').onclick=()=>{start();toast('Conversation cleared')};
+start();
+})();
+
+</script>
+
+</body>
+</html>

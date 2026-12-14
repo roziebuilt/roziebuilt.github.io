@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Microsoft 365 samples · Rozie Built sample</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Working samples of common Microsoft 365 jobs: Outlook signatures, SharePoint Lists trackers, Power Automate approvals, intranets, Power Apps and Copilot agents.">
+<link rel="canonical" href="https://roziebuilt.com/samples/">
+<meta property="og:title" content="Microsoft 365 samples · Rozie Built sample">
+<meta property="og:description" content="Working samples of common Microsoft 365 jobs: Outlook signatures, SharePoint Lists trackers, Power Automate approvals, intranets, Power Apps and Copilot agents.">
+<meta name="theme-color" content="#0f6cbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6cbd'/%3E%3Crect x='7' y='17' width='5' height='8' rx='1.5' fill='%23fff'/%3E%3Crect x='13.5' y='12' width='5' height='13' rx='1.5' fill='%23fff'/%3E%3Crect x='20' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--bg2:#f5f6f8;--card:#fff;--line:#e1e4e8;--ink:#1b1d21;--ink2:#4a5160;--ink3:#6b7280;--accent:#0f6cbd;--accentInk:#fff;--accentSoft:#e8f1fb;--ok:#107c41;--okSoft:#e7f4ec;--warn:#b45309;--warnSoft:#fdf3e6;--bad:#c4314b;--badSoft:#fbe9ec;--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sbar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
+.sbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.mark svg{width:26px;height:26px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--warnSoft);color:var(--warn)}
+.sbar .sp{flex:1}
+.sbar nav a{color:var(--ink2);text-decoration:none;font-size:14px;margin-left:18px}
+.sbar nav a:hover{color:var(--ink)}
+.sbar nav a.cta{background:var(--accent);color:var(--accentInk);padding:6px 12px;border-radius:6px;font-weight:600}
+.intro{padding:36px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.kicker{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 8px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink2);margin:0}
+.gets{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gets h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.gets ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
+.gets li{margin:3px 0}
+.stage{margin:28px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.stagehead{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.stagehead h2{font-size:16px;margin:0}
+.stagehead .hint{font-size:13px;color:var(--ink3)}
+.files{padding:8px 0 40px}
+.files h2,.how h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.files .sub,.how .sub{color:var(--ink2);margin:0 0 16px}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fcard{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
+.fcard:hover{border-color:var(--accent)}
+.fcard .ext{flex:none;font:700 11px var(--mono);background:var(--accentSoft);color:var(--accent);border-radius:6px;padding:6px 7px;min-width:44px;text-align:center}
+.fcard b{display:block;font-size:14px}
+.fcard span{font-size:13px;color:var(--ink2)}
+.how{padding:8px 0 32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 46px;position:relative;background:var(--card);font-size:14px;color:var(--ink2)}
+.steps div b{color:var(--ink);display:block;margin-bottom:2px}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:6px;background:var(--accentSoft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
+footer.sfoot{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--ink3);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 12px;font:600 13px var(--font);color:var(--ink2);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accentSoft);color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1b1d21;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+code,pre{font-family:var(--mono);font-size:12.5px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;max-height:420px;margin:0;line-height:1.45}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.b-ok{background:var(--okSoft);color:var(--ok)}.b-warn{background:var(--warnSoft);color:var(--warn)}.b-bad{background:var(--badSoft);color:var(--bad)}.b-info{background:var(--accentSoft);color:var(--accent)}.b-mute{background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+@media (max-width:860px){.intro{grid-template-columns:1fr}.sbar nav a:not(.cta){display:none}h1{font-size:28px}}
+@media print{.sbar,.toast{display:none}}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding:8px 0 48px}.gcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);overflow:hidden}.gcard:hover{border-color:var(--accent);box-shadow:0 10px 28px rgba(15,23,42,.08)}.gcard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line);background:var(--bg2)}.gtxt{padding:16px}.gtxt h3{margin:0 0 6px;font-size:17px;line-height:1.3}.gtxt p{margin:0 0 10px;color:var(--ink2);font-size:14px}.gtags{display:flex;flex-wrap:wrap;gap:6px}.gtxt .kicker{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header class="sbar"><div class="wrap">
+  <a class="mark" href="https://roziebuilt.com/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6cbd"/><rect x="7" y="17" width="5" height="8" rx="1.5" fill="#fff"/><rect x="13.5" y="12" width="5" height="13" rx="1.5" fill="#fff"/><rect x="20" y="7" width="5" height="18" rx="1.5" fill="#fff"/></svg>Rozie Built</a>
+  <span class="pill">Sample · made-up data</span>
+  <span class="sp"></span>
+  <nav><a href="https://roziebuilt.com/samples/">All samples</a><a href="https://roziebuilt.com/#work">Case studies</a><a class="cta" href="https://www.upwork.com/freelancers/~0140638d6d0ef50631">Hire me on Upwork</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro" style="grid-template-columns:1fr"><div><p class="kicker">Samples</p><h1>Working samples of common Microsoft 365 jobs</h1><p class="lede">Each sample is built the way I deliver client work, with the real files behind it: signature code, list formatting, flow build sheets, site scripts and app formulas. Everything uses made-up data.</p></div></section><div class="gal"><a class="gcard" href="email-signature/"><div class="gtxt"><span class="kicker">Outlook email signature</span><h3>Outlook HTML email signature with buttons</h3><p>Table-based signature with buttons that holds its layout in classic Outlook, new Outlook and the web, plus a fill-in form so your team edits details, not code.</p><div class="gtags"><span class="badge b-mute">Outlook</span><span class="badge b-mute">HTML email</span><span class="badge b-mute">New Outlook</span><span class="badge b-mute">Outlook on the web</span></div></div></a><a class="gcard" href="lists-tracker/"><div class="gtxt"><span class="kicker">SharePoint Lists tracker</span><h3>SharePoint Lists project tracker with status views</h3><p>Color-coded status, overdue flags, board and timeline views and a summary page, with the real formatting JSON and a setup script.</p><div class="gtags"><span class="badge b-mute">Microsoft Lists</span><span class="badge b-mute">SharePoint Online</span><span class="badge b-mute">JSON formatting</span><span class="badge b-mute">PnP PowerShell</span></div></div></a><a class="gcard" href="approval-workflow/"><div class="gtxt"><span class="kicker">Power Automate approval flow</span><h3>Power Automate purchase approval with Teams and Outlook</h3><p>Submit a request and approve it as the manager and finance in a Teams card, with the build sheet and expressions behind it.</p><div class="gtags"><span class="badge b-mute">Power Automate</span><span class="badge b-mute">Approvals</span><span class="badge b-mute">Microsoft Teams</span><span class="badge b-mute">SharePoint Lists</span></div></div></a><a class="gcard" href="intranet/"><div class="gtxt"><span class="kicker">SharePoint intranet</span><h3>SharePoint intranet home page and site plan</h3><p>A clickable intranet home page with menus, audience targeting and a phone view, plus the site plan, theme and site script.</p><div class="gtags"><span class="badge b-mute">SharePoint Online</span><span class="badge b-mute">Intranet</span><span class="badge b-mute">Site design</span><span class="badge b-mute">Audience targeting</span></div></div></a><a class="gcard" href="power-app/"><div class="gtxt"><span class="kicker">Power Apps time-off app</span><h3>Power Apps time-off request app</h3><p>A phone-sized app you can click through as an employee and as a manager, with the Power Fx formulas behind each screen.</p><div class="gtags"><span class="badge b-mute">Power Apps</span><span class="badge b-mute">Canvas app</span><span class="badge b-mute">Power Fx</span><span class="badge b-mute">SharePoint Lists</span></div></div></a><a class="gcard" href="copilot-agent/"><div class="gtxt"><span class="kicker">Copilot Studio agent</span><h3>Copilot Studio helpdesk agent in Teams</h3><p>A Teams chat you can try, showing which topic, knowledge page or flow answers each question, plus the agent design.</p><div class="gtags"><span class="badge b-mute">Copilot Studio</span><span class="badge b-mute">Microsoft Teams</span><span class="badge b-mute">SharePoint knowledge</span><span class="badge b-mute">Power Automate</span></div></div></a></div>
+</main>
+<footer class="sfoot"><div class="wrap">© 2026 Rozie Built · Robert “Rozie” Rosado, Microsoft 365 and Power Platform developer · roziebuilt.com<br>“Cedar Ridge Supply Co.” and every name, number and address in this sample are made up for demonstration.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1900)}
+</script>
+
+</body>
+</html>

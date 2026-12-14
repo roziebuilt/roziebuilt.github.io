@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Power Automate purchase approval with Teams and Outlook · Rozie Built sample</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A two-level purchase approval: a SharePoint list request goes to the manager in Teams, then to finance above a set amount, with emails and status updates. Includes a step-by-step build sheet with the exact expressions.">
+<link rel="canonical" href="https://roziebuilt.com/samples/approval-workflow/">
+<meta property="og:title" content="Power Automate purchase approval with Teams and Outlook · Rozie Built sample">
+<meta property="og:description" content="A two-level purchase approval: a SharePoint list request goes to the manager in Teams, then to finance above a set amount, with emails and status updates. Includes a step-by-step build sheet with the exact expressions.">
+<meta name="theme-color" content="#0f6cbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6cbd'/%3E%3Crect x='7' y='17' width='5' height='8' rx='1.5' fill='%23fff'/%3E%3Crect x='13.5' y='12' width='5' height='13' rx='1.5' fill='%23fff'/%3E%3Crect x='20' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--bg2:#f5f6f8;--card:#fff;--line:#e1e4e8;--ink:#1b1d21;--ink2:#4a5160;--ink3:#6b7280;--accent:#0f6cbd;--accentInk:#fff;--accentSoft:#e8f1fb;--ok:#107c41;--okSoft:#e7f4ec;--warn:#b45309;--warnSoft:#fdf3e6;--bad:#c4314b;--badSoft:#fbe9ec;--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sbar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
+.sbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.mark svg{width:26px;height:26px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--warnSoft);color:var(--warn)}
+.sbar .sp{flex:1}
+.sbar nav a{color:var(--ink2);text-decoration:none;font-size:14px;margin-left:18px}
+.sbar nav a:hover{color:var(--ink)}
+.sbar nav a.cta{background:var(--accent);color:var(--accentInk);padding:6px 12px;border-radius:6px;font-weight:600}
+.intro{padding:36px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.kicker{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 8px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink2);margin:0}
+.gets{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gets h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.gets ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
+.gets li{margin:3px 0}
+.stage{margin:28px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.stagehead{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.stagehead h2{font-size:16px;margin:0}
+.stagehead .hint{font-size:13px;color:var(--ink3)}
+.files{padding:8px 0 40px}
+.files h2,.how h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.files .sub,.how .sub{color:var(--ink2);margin:0 0 16px}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fcard{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
+.fcard:hover{border-color:var(--accent)}
+.fcard .ext{flex:none;font:700 11px var(--mono);background:var(--accentSoft);color:var(--accent);border-radius:6px;padding:6px 7px;min-width:44px;text-align:center}
+.fcard b{display:block;font-size:14px}
+.fcard span{font-size:13px;color:var(--ink2)}
+.how{padding:8px 0 32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 46px;position:relative;background:var(--card);font-size:14px;color:var(--ink2)}
+.steps div b{color:var(--ink);display:block;margin-bottom:2px}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:6px;background:var(--accentSoft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
+footer.sfoot{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--ink3);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 12px;font:600 13px var(--font);color:var(--ink2);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accentSoft);color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1b1d21;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+code,pre{font-family:var(--mono);font-size:12.5px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;max-height:420px;margin:0;line-height:1.45}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.b-ok{background:var(--okSoft);color:var(--ok)}.b-warn{background:var(--warnSoft);color:var(--warn)}.b-bad{background:var(--badSoft);color:var(--bad)}.b-info{background:var(--accentSoft);color:var(--accent)}.b-mute{background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+@media (max-width:860px){.intro{grid-template-columns:1fr}.sbar nav a:not(.cta){display:none}h1{font-size:28px}}
+@media print{.sbar,.toast{display:none}}
+
+.spgrow{flex:1}
+.inl{font-size:13px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.inl input[type=number]{width:90px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;font:13px var(--font)}
+.aw{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.req,.run{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.req{display:flex;flex-direction:column;gap:9px}
+.rhead,.runhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.rhead span{font-size:12px;color:var(--ink3)}
+.req label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink2)}
+.req input,.req select,.req textarea,.acard textarea{font:14px var(--font);padding:7px 9px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rbtns{display:flex;align-items:center;gap:10px}.by{font-size:12px;color:var(--ink3)}
+.perr{color:#c4314b;font-size:13px;margin:0}
+.flow{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.flow li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:7px 0;font-size:13.5px;position:relative}
+.flow li:not(:last-child):after{content:"";position:absolute;left:12px;top:30px;bottom:-6px;width:2px;background:var(--line)}
+.flow .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink3);z-index:1}
+.flow .done .ic{background:#107c41;border-color:#107c41;color:#fff}
+.flow .wait .ic{border-color:#0f6cbd;color:#0f6cbd;animation:pulse 1.4s infinite}
+.flow .fail .ic{background:#c4314b;border-color:#c4314b;color:#fff}
+.flow .skip{opacity:.5}
+.flow b{display:block;font-weight:600}.flow span.d{color:var(--ink2);font-size:12.5px}
+.flow .pend{color:var(--ink3)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(15,108,189,.35)}50%{box-shadow:0 0 0 6px rgba(15,108,189,0)}}
+.tabs{display:flex;gap:4px;margin:16px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:9px 14px;font:600 14px var(--font);color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;gap:6px;align-items:center}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.dot{width:8px;height:8px;border-radius:50%;background:#c4314b;display:inline-block}
+.cnt{font-size:11px;background:var(--accentSoft);color:var(--accent);border-radius:9px;padding:0 6px}
+.tabout{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:16px;min-height:220px}
+.teams{display:grid;grid-template-columns:200px 1fr;gap:16px}
+.tside{background:#f0f0f7;border-radius:8px;padding:10px;font-size:13px}
+.tside b{display:block;margin-bottom:6px;color:#464775}
+.tside div{padding:6px 8px;border-radius:6px}.tside div.on{background:#fff;font-weight:600}
+.acard{border:1px solid #d6d6e6;border-radius:8px;overflow:hidden;max-width:560px}
+.acard .ah{background:#464775;color:#fff;padding:10px 14px;font-weight:600;display:flex;justify-content:space-between;font-size:14px}
+.acard .ab{padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.facts{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:13.5px}.facts dt{color:var(--ink3)}.facts dd{margin:0}
+.abtns{display:flex;gap:8px}
+.btn.approve{background:#107c41;border-color:#107c41;color:#fff}.btn.reject{color:#c4314b;border-color:#f1c3cc}
+.asof{font-size:12px;color:var(--ink3)}
+.empty{padding:30px;text-align:center;color:var(--ink3)}
+.mail{display:grid;grid-template-columns:280px 1fr;gap:14px;min-height:240px}
+.mlist{border-right:1px solid var(--line);padding-right:10px}
+.mi{padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13px;border-left:3px solid transparent}
+.mi:hover{background:#f6f8fa}.mi.on{background:#e8f1fb;border-left-color:#0f6cbd}
+.mi b{display:block;font-size:13.5px}.mi span{color:var(--ink3)}
+.mview h4{margin:0 0 4px;font-size:16px}.mview .mto{font-size:12.5px;color:var(--ink3);margin-bottom:12px}
+table.grid{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.grid th{text-align:left;font-weight:600;color:var(--ink2);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.grid td{padding:9px 10px;border-bottom:1px solid #edeef0}
+.grid tr.new td{background:#f3f8fd}
+.st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-sub{color:#4a5160;background:#f1f2f4}.st-wait{color:#0f6cbd;background:#e8f1fb}.st-ok{color:#107c41;background:#e7f4ec}.st-no{color:#c4314b;background:#fbe9ec}
+.scroll{overflow:auto}
+@media (max-width:860px){.aw,.teams,.mail{grid-template-columns:1fr}.mlist{border-right:0;border-bottom:1px solid var(--line);padding:0 0 8px}}
+
+</style>
+</head>
+<body>
+<header class="sbar"><div class="wrap">
+  <a class="mark" href="https://roziebuilt.com/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6cbd"/><rect x="7" y="17" width="5" height="8" rx="1.5" fill="#fff"/><rect x="13.5" y="12" width="5" height="13" rx="1.5" fill="#fff"/><rect x="20" y="7" width="5" height="18" rx="1.5" fill="#fff"/></svg>Rozie Built</a>
+  <span class="pill">Sample · made-up data</span>
+  <span class="sp"></span>
+  <nav><a href="https://roziebuilt.com/samples/">All samples</a><a href="https://roziebuilt.com/#work">Case studies</a><a class="cta" href="https://www.upwork.com/freelancers/~0140638d6d0ef50631">Hire me on Upwork</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <p class="kicker">Sample · Power Automate approvals</p>
+    <h1>Purchase requests that approve themselves in Teams, not in an inbox thread</h1>
+    <p class="lede">A request goes into a SharePoint list. The flow finds the requester's manager, sends the approval to Teams and Outlook, sends anything over the finance limit to finance, updates the list and emails the result. Submit a request below and approve it yourself, as the manager and then as finance.</p>
+  </div>
+  <div class="gets">
+    <h2>What the client gets</h2>
+    <ul>
+      <li>The Purchase Requests list with status tracking and version history</li>
+      <li>The approval flow: manager first, finance above a set amount</li>
+      <li>Approvals in Teams, Outlook and the phone app, with reminders after 5 days</li>
+      <li>Result emails to the requester, and an optional card in a Teams channel</li>
+      <li>A build sheet with every action and expression, so it can be changed later</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" aria-label="Approval flow preview">
+  <div class="stagehead"><h2>Try it</h2><span class="hint">Submit the request, then approve or reject it on the Teams tab.</span>
+    <span class="spgrow"></span>
+    <label class="inl">Finance limit $<input id="limit" type="number" value="5000" min="0" step="500"></label>
+    <label class="inl"><input id="postCard" type="checkbox" checked> Post to Purchasing channel</label>
+  </div>
+  <div class="aw">
+    <form class="req" id="rf" autocomplete="off">
+      <div class="rhead"><b>New item</b><span>Purchase Requests</span></div>
+      <label>Title *<input name="title" value="Electric pallet jack" required></label>
+      <div class="row2">
+        <label>Vendor *<input name="vendor" value="Valley Equipment Supply" required></label>
+        <label>Amount (USD) *<input name="amount" type="number" min="1" step="1" value="6850" required></label>
+      </div>
+      <div class="row2">
+        <label>Cost center *<select name="cc"><option>Warehouse</option><option>Retail</option><option>Office</option><option>Marketing</option></select></label>
+        <label>Needed by<input name="needBy" type="date"></label>
+      </div>
+      <label>Justification *<textarea name="just" rows="3" required>Our manual jack is failing and the new racks need a powered unit to move full pallets safely.</textarea></label>
+      <p class="perr" id="rerr" hidden></p>
+      <div class="rbtns"><button class="btn primary" type="submit">Save</button><span class="by">Requested by Jordan Ellis</span></div>
+    </form>
+    <div class="run">
+      <div class="runhead"><b>Flow run</b><span id="runState" class="badge b-mute">Waiting for a request</span></div>
+      <ol class="flow" id="flow"></ol>
+    </div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist">
+    <button type="button" data-t="teams" class="on">Teams approvals <span class="dot" id="dotTeams" hidden></span></button>
+    <button type="button" data-t="mail">Outlook <span class="cnt" id="mailCnt"></span></button>
+    <button type="button" data-t="list">Purchase Requests list</button>
+  </div>
+  <div class="tabout" id="tabout"></div>
+</section>
+
+<section class="files">
+  <h2>The real build files</h2>
+  <p class="sub">The build sheet lists every action in order with the exact expressions, so the flow can be rebuilt in the client's tenant and changed later without guessing.</p>
+  <div class="flist">
+    <a class="fcard" href="build-sheet.md" download><span class="ext">MD</span><div><b>build-sheet.md</b><span>Every action, setting and expression, plus time-outs and a test plan</span></div></a>
+    <a class="fcard" href="request-list-columns.csv" download><span class="ext">CSV</span><div><b>request-list-columns.csv</b><span>Purchase Requests list columns</span></div></a>
+    <a class="fcard" href="teams-request-card.json" download><span class="ext">JSON</span><div><b>teams-request-card.json</b><span>Adaptive Card for the Purchasing channel post</span></div></a>
+    <a class="fcard" href="approved-email.html" download><span class="ext">HTML</span><div><b>approved-email.html</b><span>Outlook-safe body for the approval email</span></div></a>
+  </div>
+</section>
+
+<section class="how">
+  <h2>How it goes in</h2>
+  <p class="sub">Standard connectors only, so normal Microsoft 365 business licenses cover it.</p>
+  <div class="steps">
+    <div><b>Agree the rules</b>Who approves, the finance limit, the fallback when someone has no manager, and who can see which requests.</div>
+    <div><b>Build the list</b>Columns from the CSV, versioning on, and permissions set.</div>
+    <div><b>Build the flow</b>Following the build sheet, in a solution so it can move between environments.</div>
+    <div><b>Test and hand over</b>The five test cases in the build sheet, then a short walkthrough for requesters and approvers.</div>
+  </div>
+</section>
+
+</main>
+<footer class="sfoot"><div class="wrap">© 2026 Rozie Built · Robert “Rozie” Rosado, Microsoft 365 and Power Platform developer · roziebuilt.com<br>“Cedar Ridge Supply Co.” and every name, number and address in this sample are made up for demonstration.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1900)}
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const REQUESTER='Jordan Ellis',MANAGER='Priya Shah',FINANCE='Finance team';
+const SEED=[
+ {id:101,title:'Label printer for shipping desk',vendor:'Northgate Office Supply',amount:389,cc:'Warehouse',status:'Approved',by:'Dana Ortiz',when:'Dec 2'},
+ {id:102,title:'Trade show booth rental',vendor:'Harbor Events Co.',amount:7200,cc:'Marketing',status:'Waiting on finance',by:'Sam Rivera',when:'Dec 8'},
+ {id:103,title:'Second monitor for front desk',vendor:'Brightline Tech',amount:240,cc:'Office',status:'Rejected',by:'Marcus Lee',when:'Dec 9'}
+];
+let list,mails,cur,tab='teams',selMail=0,nextId;
+function reset(){list=SEED.map(x=>Object.assign({},x));mails=[];cur=null;nextId=104;selMail=0}
+reset();
+const limit=()=>Math.max(0,Number($('limit').value)||0);
+function stCls(s){return /Approved/.test(s)?'st-ok':/Rejected/.test(s)?'st-no':/Waiting/.test(s)?'st-wait':'st-sub'}
+function steps(){
+  if(!cur)return null;
+  const r=cur,over=r.amount>r.limit,S=[];
+  const add=(label,state,d)=>S.push({label,state,d});
+  add('When an item is created','done','Purchase Requests: "'+r.title+'"');
+  add('Get manager (V2)','done',MANAGER+' is '+REQUESTER+"'s manager");
+  add('Update item','done','Status: Waiting on manager');
+  add('Post card to Purchasing channel',r.post?'done':'skip',r.post?'Adaptive Card posted in Teams':'Turned off');
+  add('Start and wait for an approval: manager',r.mgr==null?'wait':r.mgr==='Approve'?'done':'fail',r.mgr==null?'Waiting on '+MANAGER:(r.mgr==='Approve'?'Approved':'Rejected')+' by '+MANAGER+(r.mgrC?': "'+r.mgrC+'"':''));
+  if(r.mgr==='Approve'){
+    add('Condition: amount over finance limit',over?'done':'done',money(r.amount)+(over?' is over ':' is within ')+money(r.limit)+(over?', so finance approves next':', so no finance step'));
+    if(over)add('Start and wait for an approval: finance',r.fin==null?'wait':r.fin==='Approve'?'done':'fail',r.fin==null?'Waiting on '+FINANCE:(r.fin==='Approve'?'Approved':'Rejected')+' by '+FINANCE+(r.finC?': "'+r.finC+'"':''));
+  }
+  const fin=r.status==='Approved'||r.status==='Rejected';
+  add('Update item',fin?'done':'pend',fin?'Status: '+r.status:'Runs after the approvals');
+  add('Send an email (V2) to requester',fin?'done':'pend',fin?'Result sent to '+REQUESTER:'Runs after the approvals');
+  return S;
+}
+function renderFlow(){
+  const S=steps(),f=$('flow');
+  if(!S){f.innerHTML='<li class="pend"><span class="ic">1</span><div><b>When an item is created</b><span class="d">Save the request on the left to start a run.</span></div></li>';$('runState').className='badge b-mute';$('runState').textContent='Waiting for a request';return}
+  f.innerHTML=S.map((s,i)=>'<li class="'+s.state+'"><span class="ic">'+(s.state==='done'?'✓':s.state==='fail'?'✕':i+1)+'</span><div><b>'+esc(s.label)+'</b><span class="d">'+esc(s.d)+'</span></div></li>').join('');
+  const st=cur.status;$('runState').className='badge '+(st==='Approved'?'b-ok':st==='Rejected'?'b-bad':'b-info');$('runState').textContent=st==='Approved'||st==='Rejected'?'Run finished: '+st:'Running: '+st;
+}
+function pending(){if(!cur)return null;if(cur.mgr==null)return{who:MANAGER,role:'manager'};if(cur.mgr==='Approve'&&cur.amount>cur.limit&&cur.fin==null)return{who:FINANCE,role:'finance'};return null}
+function renderTabs(){
+  const p=pending();$('dotTeams').hidden=!p;$('mailCnt').textContent=mails.length||'';
+  [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  const o=$('tabout');
+  if(tab==='teams'){
+    let card;
+    if(p){const r=cur;card='<div class="acard"><div class="ah"><span>Approvals · Requested by '+REQUESTER+'</span><span>'+(p.role==='finance'?'Stage 2 of 2':'Stage 1')+'</span></div><div class="ab"><b>Purchase: '+esc(r.title)+' ('+money(r.amount)+')</b><dl class="facts"><dt>Vendor</dt><dd>'+esc(r.vendor)+'</dd><dt>Cost center</dt><dd>'+esc(r.cc)+'</dd><dt>Needed by</dt><dd>'+esc(r.needBy||'Not set')+'</dd><dt>Justification</dt><dd>'+esc(r.just)+'</dd>'+(p.role==='finance'?'<dt>Manager</dt><dd>Approved by '+MANAGER+'</dd>':'')+'</dl><textarea id="cmt" rows="2" placeholder="Add a comment (optional)"></textarea><div class="abtns"><button type="button" class="btn approve" id="appr">Approve</button><button type="button" class="btn reject" id="rej">Reject</button></div><span class="asof">You are signed in as '+esc(p.who)+'. The same request also shows in Outlook and the Power Automate phone app.</span></div></div>'}
+    else card='<div class="empty">'+(cur?'No approvals waiting. This request is '+esc(cur.status.toLowerCase())+'.':'No approvals waiting. Save a request to send one here.')+'</div>';
+    o.innerHTML='<div class="teams"><div class="tside"><b>Approvals</b><div class="on">Received'+(p?' (1)':'')+'</div><div>Sent</div><div>Purchasing channel</div></div><div>'+card+'</div></div>';
+    if(p){$('appr').onclick=()=>decide('Approve');$('rej').onclick=()=>decide('Reject')}
+  }else if(tab==='mail'){
+    if(!mails.length){o.innerHTML='<div class="empty">No emails yet. The flow sends one to each approver and one to the requester at the end.</div>';return}
+    if(selMail>=mails.length)selMail=0;const m=mails[selMail];
+    o.innerHTML='<div class="mail"><div class="mlist">'+mails.map((x,i)=>'<div class="mi'+(i===selMail?' on':'')+'" data-i="'+i+'"><b>'+esc(x.subject)+'</b><span>To: '+esc(x.to)+'</span></div>').join('')+'</div><div class="mview"><h4>'+esc(m.subject)+'</h4><div class="mto">From: Power Automate on behalf of Cedar Ridge Supply Co. · To: '+esc(m.to)+'</div>'+m.html+'</div></div>';
+  }else{
+    o.innerHTML='<div class="scroll"><table class="grid"><thead><tr><th>Title</th><th>Vendor</th><th>Amount</th><th>Cost center</th><th>Requested by</th><th>Status</th></tr></thead><tbody>'+list.slice().reverse().map(r=>'<tr'+(cur&&r.id===cur.id?' class="new"':'')+'><td>'+esc(r.title)+'</td><td>'+esc(r.vendor)+'</td><td>'+money(r.amount)+'</td><td>'+esc(r.cc)+'</td><td>'+esc(r.by)+'</td><td><span class="st '+stCls(r.status)+'">'+esc(r.status)+'</span></td></tr>').join('')+'</tbody></table></div>';
+  }
+}
+function email(to,subject,lines,color){
+  mails.unshift({to,subject,html:'<table role="presentation" cellpadding="0" cellspacing="0" style="font:14px Arial,sans-serif;color:#1b1d21"><tr><td style="font-size:17px;font-weight:bold;color:'+color+';padding-bottom:10px">'+esc(subject)+'</td></tr>'+lines.map(l=>'<tr><td style="padding:3px 0">'+l+'</td></tr>').join('')+'</table>'});selMail=0;
+}
+function approvalMail(who,r){email(who,'Approval requested: '+r.title+' ('+money(r.amount)+')',['Requested by '+REQUESTER+' for '+esc(r.cc)+'.','Vendor: '+esc(r.vendor),'<span style="display:inline-block;margin-top:8px;padding:6px 14px;background:#107c41;color:#fff;border-radius:4px">Approve</span> <span style="display:inline-block;margin-top:8px;padding:6px 14px;border:1px solid #c4314b;color:#c4314b;border-radius:4px">Reject</span>','<span style="color:#6b7280;font-size:12px">Actionable message: approve or reject right in Outlook.</span>'],'#0f6cbd')}
+function decide(out){
+  const p=pending();if(!p)return;const c=($('cmt').value||'').trim();
+  if(p.role==='manager'){cur.mgr=out;cur.mgrC=c}else{cur.fin=out;cur.finC=c}
+  if(out==='Reject')finish('Rejected',c);
+  else if(p.role==='manager'&&cur.amount>cur.limit){cur.status='Waiting on finance';approvalMail(FINANCE,cur)}
+  else finish('Approved',c);
+  toast(out==='Approve'?'Approved as '+p.who:'Rejected as '+p.who);render();
+}
+function finish(s,c){cur.status=s;
+  if(s==='Approved')email(REQUESTER,'Purchase request approved: '+cur.title,['Hi '+REQUESTER+', your request for <b>'+esc(cur.title)+'</b> is approved. You can place the order.','Amount: '+money(cur.amount)+' · Vendor: '+esc(cur.vendor)],'#107c41');
+  else email(REQUESTER,'Purchase request not approved: '+cur.title,['Hi '+REQUESTER+', your request for <b>'+esc(cur.title)+'</b> was not approved.','Comments: '+(c?esc(c):'None given')],'#c4314b');
+}
+function render(){renderFlow();renderTabs()}
+$('rf').addEventListener('submit',e=>{e.preventDefault();
+  const f=$('rf').elements,g=k=>f[k].value.trim();
+  const amt=Number(g('amount'));
+  const err=!g('title')?'Title is required.':!g('vendor')?'Vendor is required.':!(amt>0)?'Amount must be more than 0.':!g('just')?'Justification is required.':'';
+  if(err){$('rerr').textContent=err;$('rerr').hidden=false;return}$('rerr').hidden=true;
+  if(cur&&pending()){toast('Finish the open approval first, or reset');return}
+  cur={id:nextId++,title:g('title'),vendor:g('vendor'),amount:amt,cc:g('cc'),needBy:g('needBy'),just:g('just'),status:'Waiting on manager',by:REQUESTER,limit:limit(),post:$('postCard').checked,mgr:null,fin:null};
+  list.push(cur);approvalMail(MANAGER,cur);tab='teams';toast('Request saved. The flow started.');render();
+});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;renderTabs()});
+$('tabout').addEventListener('click',e=>{const m=e.target.closest('.mi');if(m){selMail=Number(m.dataset.i);renderTabs()}});
+const rb=document.createElement('button');rb.type='button';rb.className='btn sm';rb.id='reset';rb.textContent='Reset';document.querySelector('.rbtns').appendChild(rb);
+rb.onclick=()=>{reset();tab='teams';render();toast('Sample reset')};
+render();
+window.__aw={get cur(){return cur},get mails(){return mails},get list(){return list}};
+})();
+
+</script>
+
+</body>
+</html>

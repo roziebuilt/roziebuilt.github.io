@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": { "display": "flex", "align-items": "center", "height": "100%" },
+  "children": [
+    {
+      "elmType": "span",
+      "txtContent": "@currentField",
+      "style": {
+        "padding": "2px 10px",
+        "border-radius": "12px",
+        "font-size": "12px",
+        "font-weight": "600",
+        "white-space": "nowrap",
+        "color": "=if(@currentField == 'Done', '#107c41', if(@currentField == 'Blocked', '#c4314b', if(@currentField == 'In progress', '#0f6cbd', if(@currentField == 'In review', '#8a5a00', '#4a5160'))))",
+        "background-color": "=if(@currentField == 'Done', '#e7f4ec', if(@currentField == 'Blocked', '#fbe9ec', if(@currentField == 'In progress', '#e8f1fb', if(@currentField == 'In review', '#fdf3e6', '#f1f2f4'))))"
+      }
+    }
+  ]
+}

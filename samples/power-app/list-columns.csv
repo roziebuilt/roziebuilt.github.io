@@ -1,0 +1,17 @@
+List,Display name,Internal name,Type,Choices or notes,Required
+Time Off Requests,Title,Title,Single line of text,Short reason or the dates,Yes
+Time Off Requests,Employee name,EmployeeName,Single line of text,Filled by the app from User().FullName,Yes
+Time Off Requests,Employee email,EmployeeEmail,Single line of text,Filled by the app from User().Email (indexed),Yes
+Time Off Requests,Manager email,ManagerEmail,Single line of text,Filled from Office365Users.ManagerV2 (indexed),Yes
+Time Off Requests,Request type,RequestType,Choice,Vacation; Sick; Personal,Yes
+Time Off Requests,Start date,StartDate,Date only,,Yes
+Time Off Requests,End date,EndDate,Date only,,Yes
+Time Off Requests,Hours,Hours,Number,Workdays x 8,Yes
+Time Off Requests,Note,Note,Multiple lines of text,Plain text,No
+Time Off Requests,Status,Status,Choice,Pending; Approved; Denied; Cancelled (default Pending),Yes
+Time Off Requests,Decided by,DecidedBy,Single line of text,Filled by the app,No
+Time Off Requests,Manager comment,ManagerComment,Multiple lines of text,Plain text,No
+Time Off Balances,Title,Title,Single line of text,Employee name,Yes
+Time Off Balances,Employee email,EmployeeEmail,Single line of text,Indexed,Yes
+Time Off Balances,Type,BalanceType,Choice,Vacation; Sick; Personal,Yes
+Time Off Balances,Hours left,HoursLeft,Number,,Yes

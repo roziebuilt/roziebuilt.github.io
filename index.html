@@ -87,6 +87,12 @@ h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2;mar
 .demo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
 .demo iframe{display:block;width:100%;height:720px;border:0;background:#fff}
 .demo .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2);background:var(--card)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.scard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.scard:hover{border-color:var(--accent)}
+.scard .tag{align-self:flex-start}
+.scard h3{margin:4px 0 0}
+.scard .more{margin-top:auto;padding-top:6px;color:var(--accent);font-weight:600;font-size:14px}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);font-size:14px}
 @media (max-width:860px){
   .hero .grid,.case{grid-template-columns:1fr;gap:24px}
@@ -103,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);fo
 <body>
 <header class="top" id="top"><div class="wrap">
   <a class="mark" href="#top" aria-label="Rozie Built home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><rect x="7" y="17" width="5" height="8" rx="1.5" fill="var(--accentInk)"/><rect x="13.5" y="12" width="5" height="13" rx="1.5" fill="var(--accentInk)"/><rect x="20" y="7" width="5" height="18" rx="1.5" fill="var(--accentInk)"/></svg><span>Rozie <b>Built</b></span></a>
-  <nav class="top"><a href="#services">Services</a><a href="#work">Work</a><a href="#sample">Live sample</a><a href="#about">About</a><a class="cta" href="#contact">Start a project</a></nav>
+  <nav class="top"><a href="#services">Services</a><a href="#work">Work</a><a href="#sample">Live sample</a><a href="#samples">Samples</a><a href="#about">About</a><a class="cta" href="#contact">Start a project</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap grid">
@@ -243,6 +249,22 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);fo
   </div>
 </div></section>
 
+<!-- samples:start -->
+<section id="samples"><div class="wrap">
+  <h2>Ready-made samples</h2>
+  <p class="sub">Working examples of the Microsoft 365 jobs I'm asked for most. Each one runs in your browser with made-up data and comes with the real build files: formatting JSON, flow build sheets, Power Fx and setup scripts.</p>
+  <div class="sgrid">
+    <a class="card scard" href="samples/email-signature/"><span class="tag">Outlook</span><h3>Outlook HTML email signature with buttons</h3><p>Table-based signature with buttons that holds its layout in classic Outlook, new Outlook and the web, plus a fill-in form so your team edits details, not code.</p><span class="more">Try it</span></a>
+    <a class="card scard" href="samples/lists-tracker/"><span class="tag">Microsoft Lists</span><h3>SharePoint Lists project tracker with status views</h3><p>Color-coded status, overdue flags, board and timeline views and a summary page, with the real formatting JSON and a setup script.</p><span class="more">Try it</span></a>
+    <a class="card scard" href="samples/approval-workflow/"><span class="tag">Power Automate</span><h3>Power Automate purchase approval with Teams and Outlook</h3><p>Submit a request and approve it as the manager and finance in a Teams card, with the build sheet and expressions behind it.</p><span class="more">Try it</span></a>
+    <a class="card scard" href="samples/intranet/"><span class="tag">SharePoint Online</span><h3>SharePoint intranet home page and site plan</h3><p>A clickable intranet home page with menus, audience targeting and a phone view, plus the site plan, theme and site script.</p><span class="more">Try it</span></a>
+    <a class="card scard" href="samples/power-app/"><span class="tag">Power Apps</span><h3>Power Apps time-off request app</h3><p>A phone-sized app you can click through as an employee and as a manager, with the Power Fx formulas behind each screen.</p><span class="more">Try it</span></a>
+    <a class="card scard" href="samples/copilot-agent/"><span class="tag">Copilot Studio</span><h3>Copilot Studio helpdesk agent in Teams</h3><p>A Teams chat you can try, showing which topic, knowledge page or flow answers each question, plus the agent design.</p><span class="more">Try it</span></a>
+    </div>
+  <p style="margin:20px 0 0"><a href="samples/">See all samples</a></p>
+</div></section>
+<!-- samples:end -->
+
 <section id="how"><div class="wrap">
   <h2>How I work</h2>
   <p class="sub">Small, clear scopes and a working version early, so you see progress before you've spent much.</p>
@@ -273,8 +295,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ink3);fo
       <p>Tell me what your team tracks today and what you wish you could see. I'll reply with a short plan, a timeline and a fixed price for the first milestone.</p>
     </div>
     <div class="btns">
-      <!-- Paste your Upwork profile link in place of https://www.upwork.com/ below -->
-      <a class="btn primary" href="https://www.upwork.com/" target="_blank" rel="noopener">Hire me on Upwork</a>
+      <a class="btn primary" href="https://www.upwork.com/freelancers/~0140638d6d0ef50631" target="_blank" rel="noopener">Hire me on Upwork</a>
       <a class="btn ghost" href="demo.html" target="_blank" rel="noopener">Try the live sample</a>
     </div>
   </div>

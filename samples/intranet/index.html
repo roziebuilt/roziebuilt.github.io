@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SharePoint intranet home page and site plan · Rozie Built sample</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A SharePoint Online communication site home page with news, quick links, events, a staff directory and audience targeting, plus the site plan, theme and site script to build it.">
+<link rel="canonical" href="https://roziebuilt.com/samples/intranet/">
+<meta property="og:title" content="SharePoint intranet home page and site plan · Rozie Built sample">
+<meta property="og:description" content="A SharePoint Online communication site home page with news, quick links, events, a staff directory and audience targeting, plus the site plan, theme and site script to build it.">
+<meta name="theme-color" content="#0f6cbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6cbd'/%3E%3Crect x='7' y='17' width='5' height='8' rx='1.5' fill='%23fff'/%3E%3Crect x='13.5' y='12' width='5' height='13' rx='1.5' fill='%23fff'/%3E%3Crect x='20' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--bg2:#f5f6f8;--card:#fff;--line:#e1e4e8;--ink:#1b1d21;--ink2:#4a5160;--ink3:#6b7280;--accent:#0f6cbd;--accentInk:#fff;--accentSoft:#e8f1fb;--ok:#107c41;--okSoft:#e7f4ec;--warn:#b45309;--warnSoft:#fdf3e6;--bad:#c4314b;--badSoft:#fbe9ec;--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sbar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
+.sbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.mark svg{width:26px;height:26px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--warnSoft);color:var(--warn)}
+.sbar .sp{flex:1}
+.sbar nav a{color:var(--ink2);text-decoration:none;font-size:14px;margin-left:18px}
+.sbar nav a:hover{color:var(--ink)}
+.sbar nav a.cta{background:var(--accent);color:var(--accentInk);padding:6px 12px;border-radius:6px;font-weight:600}
+.intro{padding:36px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.kicker{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 8px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink2);margin:0}
+.gets{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gets h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.gets ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
+.gets li{margin:3px 0}
+.stage{margin:28px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.stagehead{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.stagehead h2{font-size:16px;margin:0}
+.stagehead .hint{font-size:13px;color:var(--ink3)}
+.files{padding:8px 0 40px}
+.files h2,.how h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.files .sub,.how .sub{color:var(--ink2);margin:0 0 16px}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fcard{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
+.fcard:hover{border-color:var(--accent)}
+.fcard .ext{flex:none;font:700 11px var(--mono);background:var(--accentSoft);color:var(--accent);border-radius:6px;padding:6px 7px;min-width:44px;text-align:center}
+.fcard b{display:block;font-size:14px}
+.fcard span{font-size:13px;color:var(--ink2)}
+.how{padding:8px 0 32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 46px;position:relative;background:var(--card);font-size:14px;color:var(--ink2)}
+.steps div b{color:var(--ink);display:block;margin-bottom:2px}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:6px;background:var(--accentSoft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
+footer.sfoot{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--ink3);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 12px;font:600 13px var(--font);color:var(--ink2);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accentSoft);color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1b1d21;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+code,pre{font-family:var(--mono);font-size:12.5px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;max-height:420px;margin:0;line-height:1.45}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.b-ok{background:var(--okSoft);color:var(--ok)}.b-warn{background:var(--warnSoft);color:var(--warn)}.b-bad{background:var(--badSoft);color:var(--bad)}.b-info{background:var(--accentSoft);color:var(--accent)}.b-mute{background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+@media (max-width:860px){.intro{grid-template-columns:1fr}.sbar nav a:not(.cta){display:none}h1{font-size:28px}}
+@media print{.sbar,.toast{display:none}}
+
+.grow{flex:1}
+.inl{font-size:13px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.inl select{padding:5px 7px;border:1px solid var(--line);border-radius:6px;font:13px var(--font)}
+.frame{--t:#2f6b4f;--tl:#eaf0ed;--td:#24523d;background:#faf9f8;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 auto;transition:max-width .25s;position:relative;max-width:100%}
+.frame.phone{max-width:390px}
+.suite{display:flex;align-items:center;gap:12px;background:var(--td);color:#fff;padding:7px 12px;font-size:13px}
+.waffle{letter-spacing:-2px;font-size:12px;opacity:.85}
+.suite input{margin-left:auto;width:260px;max-width:45%;border:0;border-radius:4px;padding:5px 9px;font:13px var(--font)}
+.site{display:flex;align-items:center;gap:12px;background:#fff;padding:14px 20px 8px}
+.logo{width:40px;height:40px;border-radius:8px;background:var(--t);color:#fff;font-weight:700;display:grid;place-items:center}
+.sname b{display:block;font-size:19px;font-family:var(--display)}.sname span{font-size:12px;color:var(--ink3)}
+.burger{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;font-size:16px;cursor:pointer}
+.mnav{display:flex;gap:2px;background:#fff;padding:0 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mnav button{border:0;background:none;padding:10px 12px;font:600 14px var(--font);color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent}
+.mnav button:hover,.mnav button.on{color:var(--t);border-bottom-color:var(--t)}
+.mega{position:absolute;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.08);padding:16px 24px;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px}
+.mega[hidden]{display:none}
+.mega h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);grid-column:1/-1}
+.mega a{color:var(--ink);text-decoration:none;font-size:14px;padding:4px 0}.mega a:hover{color:var(--t);text-decoration:underline}
+.page{padding:18px 20px 24px;display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.wpz{position:relative;border-radius:8px}
+.frame.wp .wpz{outline:2px dashed #b07a10;outline-offset:3px}
+.frame.wp .wpz:before{content:attr(data-wp);position:absolute;top:-10px;left:8px;background:#b07a10;color:#fff;font-size:11px;font-weight:600;padding:1px 7px;border-radius:4px;z-index:2}
+.full{grid-column:1/-1}
+.hero{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:150px 150px;gap:6px}
+.tile{border-radius:6px;color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden}
+.tile:first-child{grid-row:1/3}
+.tile b{font-size:15px;line-height:1.25;position:relative}.tile:first-child b{font-size:21px}
+.tile span{font-size:12px;opacity:.9;position:relative}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.45))}
+.tile i{position:absolute;right:10px;top:8px;font-style:normal;font-size:30px;opacity:.35}
+h3.wt{font-size:16px;margin:0 0 10px;font-family:var(--display)}
+.ql{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ql a{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 6px;text-decoration:none;color:var(--ink);font-size:13px;text-align:center}
+.ql a:hover{border-color:var(--t)}
+.ql .ico{width:34px;height:34px;border-radius:8px;background:var(--tl);color:var(--t);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ql a.tg{border-color:var(--t);box-shadow:0 0 0 1px var(--t) inset}
+.news{display:flex;flex-direction:column;gap:10px}
+.ni{display:grid;grid-template-columns:110px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer}
+.ni .im{min-height:78px}
+.ni div{padding:8px 10px 8px 0}.ni b{display:block;font-size:14px}.ni span{font-size:12.5px;color:var(--ink2)}
+.ni small{display:block;color:var(--ink3);font-size:11.5px;margin-top:2px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--t);background:var(--tl);border-radius:4px;padding:0 5px;margin-right:4px}
+.ev{display:flex;flex-direction:column;gap:8px}
+.e{display:grid;grid-template-columns:46px 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.e .dt{background:var(--tl);color:var(--t);border-radius:6px;text-align:center;font-weight:700;line-height:1.1;padding:4px 0;font-size:18px}.e .dt small{display:block;font-size:10px;text-transform:uppercase}
+.e b{display:block;font-size:13.5px}.e span{font-size:12px;color:var(--ink2)}
+.ppl{display:flex;flex-direction:column;gap:8px}
+.p{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.av{width:36px;height:36px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
+.p b{display:block;font-size:13.5px}.p span{font-size:12px;color:var(--ink2)}
+.docs{background:#fff;border:1px solid var(--line);border-radius:8px}
+.doc{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #f0f1f3;font-size:13.5px}.doc:last-child{border-bottom:0}
+.doc .ft{font:700 10px var(--mono);color:#fff;border-radius:4px;padding:3px 4px;width:34px;text-align:center}
+.doc span{margin-left:auto;font-size:12px;color:var(--ink3);white-space:nowrap}
+.help{background:var(--t);color:#fff;border-radius:8px;padding:14px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.help b{font-size:15px}.help button{background:#fff;color:var(--t);border:0;border-radius:6px;padding:7px 12px;font:600 13px var(--font);cursor:pointer}
+.results{position:absolute;left:10px;right:10px;top:44px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.12);padding:10px;z-index:6;max-height:300px;overflow:auto}
+.results[hidden]{display:none}
+.res{padding:7px 8px;border-radius:6px;font-size:13.5px}.res b{display:block}.res span{font-size:12px;color:var(--ink3)}
+.res:hover{background:#f6f8fa}
+.frame.phone .page{grid-template-columns:1fr;padding:12px}
+.frame.phone .hero{grid-template-columns:1fr;grid-template-rows:170px 90px 90px}
+.frame.phone .hero .tile:nth-child(n+4){display:none}
+.frame.phone .tile:first-child{grid-row:auto}
+.frame.phone .ql{grid-template-columns:repeat(3,1fr)}
+.frame.phone .mnav{display:none}.frame.phone .mnav.open{display:flex;flex-direction:column}
+.frame.phone .burger{display:block}
+.frame.phone .mega{grid-template-columns:1fr}
+.frame.phone .suite input{width:140px}
+@media (max-width:760px){.page{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}.ql{grid-template-columns:repeat(3,1fr)}}
+.hero.n3{grid-template-columns:2fr 1fr}
+.hero.n4 .tile:nth-child(4){grid-column:span 2}
+.frame.phone .hero.n4 .tile:nth-child(4){grid-column:auto}
+
+</style>
+</head>
+<body>
+<header class="sbar"><div class="wrap">
+  <a class="mark" href="https://roziebuilt.com/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6cbd"/><rect x="7" y="17" width="5" height="8" rx="1.5" fill="#fff"/><rect x="13.5" y="12" width="5" height="13" rx="1.5" fill="#fff"/><rect x="20" y="7" width="5" height="18" rx="1.5" fill="#fff"/></svg>Rozie Built</a>
+  <span class="pill">Sample · made-up data</span>
+  <span class="sp"></span>
+  <nav><a href="https://roziebuilt.com/samples/">All samples</a><a href="https://roziebuilt.com/#work">Case studies</a><a class="cta" href="https://www.upwork.com/freelancers/~0140638d6d0ef50631">Hire me on Upwork</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <p class="kicker">Sample · SharePoint Online intranet</p>
+    <h1>An intranet home page staff actually open, built from standard SharePoint parts</h1>
+    <p class="lede">News, quick links, events and people on one page, a top menu that reaches every department, and audience targeting so warehouse staff and office staff each see what matters to them first. Everything here is built from SharePoint's own web parts, so the client's team can keep it up to date.</p>
+  </div>
+  <div class="gets">
+    <h2>What the client gets</h2>
+    <ul>
+      <li>A hub with department sites under one menu, theme and search</li>
+      <li>A home page with news, quick links, events, people and policies</li>
+      <li>Audience targeting by team, set up with their existing groups</li>
+      <li>A brand theme and a site script, so new sites match in one step</li>
+      <li>A site plan: structure, menu, permissions and content owners</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" aria-label="Intranet preview">
+  <div class="stagehead"><h2>Try it</h2><span class="hint">Open the menus, switch the audience, or show which SharePoint web part builds each section.</span>
+    <span class="grow"></span>
+    <label class="inl">View as <select id="aud"><option value="all">Everyone</option><option value="wh">Warehouse staff</option><option value="of">Office staff</option></select></label>
+    <label class="inl"><input type="checkbox" id="wp"> Show web parts</label>
+    <div class="seg" id="dev"><button type="button" data-d="desk" class="on">Desktop</button><button type="button" data-d="phone">Phone</button></div>
+  </div>
+  <div class="frame" id="frame">
+    <div class="suite"><span class="waffle" aria-hidden="true">⋮⋮⋮</span><b>SharePoint</b><input id="srch" type="search" placeholder="Search this hub" aria-label="Search this hub"></div>
+    <header class="site">
+      <div class="logo">CR</div><div class="sname"><b>Cedar Ridge Intranet</b><span>Cedar Ridge Supply Co.</span></div>
+      <button type="button" class="burger" id="burger" aria-label="Menu">☰</button>
+    </header>
+    <nav class="mnav" id="mnav"></nav>
+    <div class="mega" id="mega" hidden></div>
+    <main class="page" id="page"></main>
+    <div class="results" id="results" hidden></div>
+  </div>
+</section>
+
+<section class="files">
+  <h2>The real build files</h2>
+  <p class="sub">The site plan is what I'd agree with the client before building. The theme and site script make every new department site match the intranet in one step.</p>
+  <div class="flist">
+    <a class="fcard" href="site-plan.md" download><span class="ext">MD</span><div><b>site-plan.md</b><span>Sites, menu, page layout, audiences, permissions, launch checklist</span></div></a>
+    <a class="fcard" href="theme-cedar-ridge.json" download><span class="ext">JSON</span><div><b>theme-cedar-ridge.json</b><span>Brand theme palette for SharePoint</span></div></a>
+    <a class="fcard" href="site-script.json" download><span class="ext">JSON</span><div><b>site-script.json</b><span>Theme, regional settings, lists, libraries and menu links</span></div></a>
+    <a class="fcard" href="apply-intranet.ps1" download><span class="ext">PS1</span><div><b>apply-intranet.ps1</b><span>Registers the theme and site design and applies them</span></div></a>
+  </div>
+</section>
+
+<section class="how">
+  <h2>How it goes in</h2>
+  <p class="sub">Most intranets take two to four weeks, depending on how much content moves over.</p>
+  <div class="steps">
+    <div><b>Plan</b>Agree the sites, menu, audiences and who owns each kind of content.</div>
+    <div><b>Build</b>Hub and department sites, theme, menu and home page from standard web parts.</div>
+    <div><b>Move content</b>Start with the most-used documents and links, not everything at once.</div>
+    <div><b>Launch</b>Test on phones and in Teams, train the editors, and announce it.</div>
+  </div>
+</section>
+
+</main>
+<footer class="sfoot"><div class="wrap">© 2026 Rozie Built · Robert “Rozie” Rosado, Microsoft 365 and Power Platform developer · roziebuilt.com<br>“Cedar Ridge Supply Co.” and every name, number and address in this sample are made up for demonstration.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1900)}
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MENU={
+  'Home':null,'News':null,
+  'Departments':['HR','Operations','Stores','IT help','Finance','Marketing'],
+  'Policies':['Employee handbook','Safety','IT use','Expenses and travel','Time off'],
+  'Tools':['Time off request','Purchase request','Project tracker','Staff directory','Shift schedule','Equipment issue report'],
+  'Help':['IT help','Ask HR','Facilities request']
+};
+const HERO=[
+ {t:'New warehouse opens March 2',s:'Moving day plan, parking and who to ask',c:'#2f6b4f',i:'▣',a:'all'},
+ {t:'Forklift refresher dates are up',s:'Safety · sign up by Friday',c:'#8a3b12',i:'⚠',a:'wh'},
+ {t:'New point-of-sale system at both stores',s:'Stores · training schedule inside',c:'#0f6cbd',i:'▤',a:'all'},
+ {t:'Open enrollment closes Dec 31',s:'HR · benefits changes for next year',c:'#5b3fa0',i:'♥',a:'all'},
+ {t:'Q4 purchase request deadline',s:'Finance · submit by Dec 20',c:'#1b6f7a',i:'$',a:'of'}
+];
+const LINKS=[
+ {t:'Time off',i:'TO',a:'all'},{t:'Pay stubs',i:'$',a:'all'},{t:'Staff directory',i:'SD',a:'all'},{t:'IT help',i:'IT',a:'all'},
+ {t:'Shift schedule',i:'SS',a:'wh'},{t:'Safety checklists',i:'SC',a:'wh'},{t:'Report equipment issue',i:'EQ',a:'wh'},
+ {t:'Purchase request',i:'PR',a:'of'},{t:'Project tracker',i:'PT',a:'of'},{t:'Sales reports',i:'SR',a:'of'}
+];
+const NEWS=[
+ {t:'Meet the new store manager at Bend East',s:'Alex Moreno joins from our Redmond store.',d:'Dec 11',tag:'Stores',c:'#0f6cbd',a:'all'},
+ {t:'Loading dock 3 closed for repairs Dec 16 to 18',s:'Use docks 1 and 2. Deliveries are rescheduled.',d:'Dec 10',tag:'Operations',c:'#8a3b12',a:'wh'},
+ {t:'How to submit a purchase request in Teams',s:'A two-minute guide to the new approvals.',d:'Dec 9',tag:'Finance',c:'#1b6f7a',a:'of'},
+ {t:'Holiday hours for stores and warehouse',s:'Closed Dec 25 and Jan 1. Half day Dec 24.',d:'Dec 8',tag:'HR',c:'#5b3fa0',a:'all'}
+];
+const EVENTS=[{d:'18',m:'Dec',t:'All-staff meeting',s:'10:00 AM · Break room and Teams'},{d:'19',m:'Dec',t:'Forklift refresher (group 1)',s:'7:00 AM · Warehouse'},{d:'20',m:'Dec',t:'Holiday lunch',s:'12:00 PM · Main office'}];
+const PEOPLE=[{n:'Jordan Ellis',r:'Operations Manager',c:'#2f6b4f'},{n:'Priya Shah',r:'Finance Lead',c:'#0f6cbd'},{n:'Dana Ortiz',r:'HR Generalist',c:'#5b3fa0'},{n:'Marcus Lee',r:'Warehouse Supervisor',c:'#8a3b12'}];
+const DOCS=[{t:'Employee handbook 2027',f:'PDF',c:'#c4314b',d:'Updated Dec 1'},{t:'Forklift safety checklist',f:'DOCX',c:'#185abd',d:'Updated Nov 20'},{t:'Expense policy',f:'PDF',c:'#c4314b',d:'Updated Nov 14'},{t:'Holiday schedule',f:'XLSX',c:'#107c41',d:'Updated Nov 10'}];
+let aud='all',menuOpen=null;
+const forAud=(x)=>aud==='all'?x.a==='all':(x.a==='all'||x.a===aud);
+const ranked=arr=>arr.filter(forAud).sort((a,b)=>(b.a===aud)-(a.a===aud));
+function nav(){
+  $('mnav').innerHTML=Object.keys(MENU).map(k=>'<button type="button" data-m="'+esc(k)+'"'+(menuOpen===k?' class="on"':'')+' aria-expanded="'+(menuOpen===k)+'">'+esc(k)+(MENU[k]?' ▾':'')+'</button>').join('');
+  const m=$('mega');
+  if(menuOpen&&MENU[menuOpen]){m.innerHTML='<h5>'+esc(menuOpen)+'</h5>'+MENU[menuOpen].map(x=>'<a href="#" data-go="'+esc(x)+'">'+esc(x)+'</a>').join('');m.hidden=false;m.style.top=($('mnav').offsetTop+$('mnav').offsetHeight)+'px'}else m.hidden=true;
+}
+function page(){
+  const hero=ranked(HERO).slice(0,5),links=ranked(LINKS).slice(0,8),news=ranked(NEWS);
+  $('page').innerHTML=
+  '<div class="wpz full" data-wp="Hero web part"><div class="hero n'+hero.length+'">'+hero.map(h=>'<div class="tile" style="background:'+h.c+'"><i>'+h.i+'</i><b>'+esc(h.t)+'</b><span>'+esc(h.s)+'</span></div>').join('')+'</div></div>'+
+  '<div class="wpz" data-wp="Quick links web part (audience targeted)"><h3 class="wt">Quick links</h3><div class="ql">'+links.map(l=>'<a href="#" class="'+(l.a!=='all'?'tg':'')+'" data-go="'+esc(l.t)+'"><span class="ico">'+esc(l.i)+'</span>'+esc(l.t)+'</a>').join('')+'</div></div>'+
+  '<div class="wpz" data-wp="Events web part"><h3 class="wt">Upcoming events</h3><div class="ev">'+EVENTS.map(e=>'<div class="e"><div class="dt">'+e.d+'<small>'+e.m+'</small></div><div><b>'+esc(e.t)+'</b><span>'+esc(e.s)+'</span></div></div>').join('')+'</div></div>'+
+  '<div class="wpz" data-wp="News web part (hub news)"><h3 class="wt">News</h3><div class="news">'+news.map(n=>'<div class="ni"><div class="im" style="background:'+n.c+'"></div><div><span class="tag">'+esc(n.tag)+'</span><b>'+esc(n.t)+'</b><span>'+esc(n.s)+'</span><small>'+esc(n.d)+'</small></div></div>').join('')+'</div></div>'+
+  '<div class="wpz" data-wp="People web part"><h3 class="wt">Key contacts</h3><div class="ppl">'+PEOPLE.map(p=>'<div class="p"><span class="av" style="background:'+p.c+'">'+p.n.split(' ').map(x=>x[0]).join('')+'</span><div><b>'+esc(p.n)+'</b><span>'+esc(p.r)+'</span></div></div>').join('')+'</div></div>'+
+  '<div class="wpz" data-wp="Highlighted content web part (Policies library)"><h3 class="wt">Latest policies</h3><div class="docs">'+DOCS.map(d=>'<div class="doc"><span class="ft" style="background:'+d.c+'">'+d.f+'</span>'+esc(d.t)+'<span>'+esc(d.d)+'</span></div>').join('')+'</div></div>'+
+  '<div class="wpz" data-wp="Call to action web part"><div class="help"><div><b>Need help?</b><div style="font-size:13px;opacity:.9">IT, HR and facilities requests in one place.</div></div><button type="button" data-go="Help desk">Get help</button></div></div>';
+}
+function search(){
+  const q=$('srch').value.trim().toLowerCase(),r=$('results');
+  if(q.length<2){r.hidden=true;return}
+  const all=[...NEWS.map(n=>({t:n.t,s:'News · '+n.tag})),...DOCS.map(d=>({t:d.t,s:'Policies · '+d.f})),...PEOPLE.map(p=>({t:p.n,s:'Person · '+p.r})),...LINKS.map(l=>({t:l.t,s:'Quick link'})),...EVENTS.map(e=>({t:e.t,s:'Event · '+e.m+' '+e.d}))];
+  const hits=all.filter(x=>(x.t+' '+x.s).toLowerCase().includes(q));
+  r.innerHTML=hits.length?hits.map(h=>'<div class="res"><b>'+esc(h.t)+'</b><span>'+esc(h.s)+'</span></div>').join(''):'<div class="res"><span>No results for "'+esc(q)+'" in this sample.</span></div>';r.hidden=false;
+}
+$('mnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const k=b.dataset.m;menuOpen=(MENU[k]&&menuOpen!==k)?k:null;if(!MENU[k])toast('Opens the '+k+' page');nav()});
+document.addEventListener('click',e=>{if(!e.target.closest('#mnav')&&!e.target.closest('#mega')&&menuOpen){menuOpen=null;nav()}
+  const g=e.target.closest('[data-go]');if(g&&$('frame').contains(g)){e.preventDefault();toast('Opens '+g.dataset.go);menuOpen=null;nav()}
+  if(!e.target.closest('#results')&&e.target!==$('srch'))$('results').hidden=true});
+$('aud').addEventListener('change',()=>{aud=$('aud').value;page();toast('Showing the page as '+$('aud').selectedOptions[0].text.toLowerCase())});
+$('wp').addEventListener('change',()=>$('frame').classList.toggle('wp',$('wp').checked));
+$('dev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('dev').children].forEach(x=>x.classList.toggle('on',x===b));$('frame').classList.toggle('phone',b.dataset.d==='phone');$('mnav').classList.remove('open')});
+$('burger').addEventListener('click',()=>$('mnav').classList.toggle('open'));
+$('srch').addEventListener('input',search);
+nav();page();
+})();
+
+</script>
+
+</body>
+</html>

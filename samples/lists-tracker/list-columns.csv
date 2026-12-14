@@ -1,0 +1,11 @@
+Display name,Internal name,Type,Choices or notes,Required
+Title,Title,Single line of text,Task name,Yes
+Project,Project,Choice,Warehouse move; Point-of-sale rollout; Website refresh,Yes
+Phase,Phase,Choice,Plan; Build; Test; Go live,No
+Status,Status,Choice,Not started; In progress; In review; Blocked; Done (default Not started),Yes
+Priority,Priority,Choice,High; Medium; Low (default Medium),No
+Assigned to,AssignedTo,Person,One person,No
+Start,Start,Date only,,No
+Due,Due,Date only,,Yes
+Percent complete,PercentComplete,Number,0 to 100 whole number,No
+Notes,Notes,Multiple lines of text,Plain text,No

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.4",
+  "body": [
+    { "type": "TextBlock", "text": "New purchase request", "weight": "Bolder", "size": "Medium" },
+    { "type": "TextBlock", "text": "@{triggerOutputs()?['body/Author/DisplayName']} needs approval for @{triggerOutputs()?['body/Title']}", "wrap": true, "spacing": "Small" },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Vendor", "value": "@{triggerOutputs()?['body/Vendor']}" },
+        { "title": "Amount", "value": "@{formatNumber(triggerOutputs()?['body/Amount'], 'C2', 'en-US')}" },
+        { "title": "Cost center", "value": "@{triggerOutputs()?['body/CostCenter/Value']}" },
+        { "title": "Needed by", "value": "@{formatDateTime(triggerOutputs()?['body/NeededBy'], 'MMM d, yyyy')}" }
+      ]
+    },
+    { "type": "TextBlock", "text": "@{triggerOutputs()?['body/Justification']}", "wrap": true, "isSubtle": true }
+  ],
+  "actions": [
+    { "type": "Action.OpenUrl", "title": "Open request", "url": "@{triggerOutputs()?['body/{Link}']}" }
+  ]
+}

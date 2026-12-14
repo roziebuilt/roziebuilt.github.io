@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outlook HTML email signature with buttons · Rozie Built sample</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An Outlook-safe HTML email signature with buttons, built from tables and inline styles, with a fill-in form so the client can change details without touching the code.">
+<link rel="canonical" href="https://roziebuilt.com/samples/email-signature/">
+<meta property="og:title" content="Outlook HTML email signature with buttons · Rozie Built sample">
+<meta property="og:description" content="An Outlook-safe HTML email signature with buttons, built from tables and inline styles, with a fill-in form so the client can change details without touching the code.">
+<meta name="theme-color" content="#0f6cbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6cbd'/%3E%3Crect x='7' y='17' width='5' height='8' rx='1.5' fill='%23fff'/%3E%3Crect x='13.5' y='12' width='5' height='13' rx='1.5' fill='%23fff'/%3E%3Crect x='20' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--bg2:#f5f6f8;--card:#fff;--line:#e1e4e8;--ink:#1b1d21;--ink2:#4a5160;--ink3:#6b7280;--accent:#0f6cbd;--accentInk:#fff;--accentSoft:#e8f1fb;--ok:#107c41;--okSoft:#e7f4ec;--warn:#b45309;--warnSoft:#fdf3e6;--bad:#c4314b;--badSoft:#fbe9ec;--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sbar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
+.sbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.mark svg{width:26px;height:26px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--warnSoft);color:var(--warn)}
+.sbar .sp{flex:1}
+.sbar nav a{color:var(--ink2);text-decoration:none;font-size:14px;margin-left:18px}
+.sbar nav a:hover{color:var(--ink)}
+.sbar nav a.cta{background:var(--accent);color:var(--accentInk);padding:6px 12px;border-radius:6px;font-weight:600}
+.intro{padding:36px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.kicker{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 8px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink2);margin:0}
+.gets{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gets h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.gets ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
+.gets li{margin:3px 0}
+.stage{margin:28px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.stagehead{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.stagehead h2{font-size:16px;margin:0}
+.stagehead .hint{font-size:13px;color:var(--ink3)}
+.files{padding:8px 0 40px}
+.files h2,.how h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.files .sub,.how .sub{color:var(--ink2);margin:0 0 16px}
+.flist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fcard{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
+.fcard:hover{border-color:var(--accent)}
+.fcard .ext{flex:none;font:700 11px var(--mono);background:var(--accentSoft);color:var(--accent);border-radius:6px;padding:6px 7px;min-width:44px;text-align:center}
+.fcard b{display:block;font-size:14px}
+.fcard span{font-size:13px;color:var(--ink2)}
+.how{padding:8px 0 32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 46px;position:relative;background:var(--card);font-size:14px;color:var(--ink2)}
+.steps div b{color:var(--ink);display:block;margin-bottom:2px}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:6px;background:var(--accentSoft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
+footer.sfoot{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--ink3);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;font:600 14px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 12px;font:600 13px var(--font);color:var(--ink2);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accentSoft);color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1b1d21;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+code,pre{font-family:var(--mono);font-size:12.5px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;max-height:420px;margin:0;line-height:1.45}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.b-ok{background:var(--okSoft);color:var(--ok)}.b-warn{background:var(--warnSoft);color:var(--warn)}.b-bad{background:var(--badSoft);color:var(--bad)}.b-info{background:var(--accentSoft);color:var(--accent)}.b-mute{background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+@media (max-width:860px){.intro{grid-template-columns:1fr}.sbar nav a:not(.cta){display:none}h1{font-size:28px}}
+@media print{.sbar,.toast{display:none}}
+
+.sig{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;max-height:760px;overflow:auto}
+.form h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin:8px 0 0}
+.form h3:first-child{margin-top:0}
+.form label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--ink2)}
+.form input[type=text],.form input[type=url],.form input[type=email],.form textarea{font:14px var(--font);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.form textarea{min-height:54px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:2px solid var(--accentSoft);border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex!important;align-items:center;gap:8px;font-weight:500!important}
+.swatches{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.swatches button{width:26px;height:26px;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.swatches button.on{box-shadow:0 0 0 2px var(--ink)}
+.swatches input[type=color]{width:34px;height:28px;border:1px solid var(--line);border-radius:6px;padding:0;background:none}
+.out{display:grid;gap:12px}
+.pane{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mailhead{padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink3);display:grid;gap:2px;background:#fafbfc}
+.mailhead b{color:var(--ink);font-weight:600}
+.mailbody{padding:18px 18px 22px;font:14px Arial,Helvetica,sans-serif;color:#222}
+.mailbody p{margin:0 0 12px}
+.phone{width:360px;max-width:100%;margin:0 auto;border:10px solid #1b1d21;border-radius:30px;overflow:hidden}
+.phone .mailbody{padding:14px}
+.plain{white-space:pre-wrap;font:14px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;padding:18px;color:#222}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.notes div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--ink2)}
+.notes b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+@media (max-width:960px){.sig{grid-template-columns:1fr}.form{max-height:none}}
+
+</style>
+</head>
+<body>
+<header class="sbar"><div class="wrap">
+  <a class="mark" href="https://roziebuilt.com/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6cbd"/><rect x="7" y="17" width="5" height="8" rx="1.5" fill="#fff"/><rect x="13.5" y="12" width="5" height="13" rx="1.5" fill="#fff"/><rect x="20" y="7" width="5" height="18" rx="1.5" fill="#fff"/></svg>Rozie Built</a>
+  <span class="pill">Sample · made-up data</span>
+  <span class="sp"></span>
+  <nav><a href="https://roziebuilt.com/samples/">All samples</a><a href="https://roziebuilt.com/#work">Case studies</a><a class="cta" href="https://www.upwork.com/freelancers/~0140638d6d0ef50631">Hire me on Upwork</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <p class="kicker">Sample · Outlook email signature</p>
+    <h1>An email signature with buttons that holds its shape in Outlook</h1>
+    <p class="lede">Built the way Outlook reads email: tables, inline styles and web-safe fonts, with no JavaScript, SVG or embedded code images. The form on the left rewrites the signature, so anyone on the team can change a phone number without touching the layout.</p>
+  </div>
+  <div class="gets">
+    <h2>What the client gets</h2>
+    <ul>
+      <li>The signature as a ready-to-paste copy, the HTML code and a .htm file for classic Outlook</li>
+      <li>Two buttons that show as colored blocks even in classic Outlook</li>
+      <li>A sharp logo: a large image scaled down with fixed width and height</li>
+      <li>A plain-text version for the Outlook phone app</li>
+      <li>This fill-in page, so future edits take a minute</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" aria-label="Signature builder">
+  <div class="stagehead"><h2>Try it</h2><span class="hint">Change any field. The preview and the copy buttons update as you type.</span></div>
+  <div class="sig">
+    <form class="form" id="f" autocomplete="off" onsubmit="return false">
+      <h3>Person</h3>
+      <label>Full name<input type="text" name="name" value="Jordan Ellis"></label>
+      <label>Job title<input type="text" name="title" value="Operations Manager"></label>
+      <h3>Company</h3>
+      <label>Company<input type="text" name="company" value="Cedar Ridge Supply Co."></label>
+      <label>Logo image address<input type="url" name="logo" value="https://roziebuilt.com/samples/email-signature/img/cedar-ridge-logo.png"></label>
+      <label>Address line<input type="text" name="address" value="1450 Timberline Way, Suite 200, Bend, OR"></label>
+      <h3>Contact</h3>
+      <div class="row2">
+        <label>Office phone<input type="text" name="phone" value="(555) 010-0142"></label>
+        <label>Mobile<input type="text" name="mobile" value=""></label>
+      </div>
+      <label>Email<input type="email" name="email" value="jordan.ellis@example.com"></label>
+      <div class="row2">
+        <label>Website text<input type="text" name="webText" value="cedarridge.example"></label>
+        <label>Website address<input type="url" name="webUrl" value="https://www.example.com/"></label>
+      </div>
+      <h3>Buttons</h3>
+      <label class="chk"><input type="checkbox" name="showButtons" checked>Show buttons</label>
+      <div class="row2">
+        <label>Button 1 text<input type="text" name="b1Text" value="Book a call"></label>
+        <label>Button 1 link<input type="url" name="b1Url" value="https://www.example.com/book"></label>
+      </div>
+      <div class="row2">
+        <label>Button 2 text<input type="text" name="b2Text" value="Request a quote"></label>
+        <label>Button 2 link<input type="url" name="b2Url" value="https://www.example.com/quote"></label>
+      </div>
+      <h3>Look</h3>
+      <div class="swatches" id="sw" aria-label="Brand color"></div>
+      <label class="chk"><input type="checkbox" name="showDisclaimer">Add a confidentiality line</label>
+      <label>Confidentiality line<textarea name="disclaimer">This message and any attachments are intended only for the named recipient. If you received it by mistake, please let the sender know and delete it.</textarea></label>
+      <button class="btn sm" type="button" id="reset">Reset to the sample</button>
+    </form>
+    <div class="out">
+      <div class="stagehead" style="margin:0">
+        <div class="seg" id="views"><button class="on" data-v="desk">Desktop</button><button data-v="phone">Phone width</button><button data-v="plain">Plain text (phone app)</button></div>
+        <span class="sp" style="flex:1"></span>
+        <div class="actions">
+          <button class="btn primary" id="copyRich">Copy signature</button>
+          <button class="btn" id="copyHtml">Copy HTML</button>
+          <button class="btn" id="dl">Download .htm</button>
+        </div>
+      </div>
+      <div class="pane" id="pane">
+        <div class="mailhead"><span><b>To:</b> Avery Morgan</span><span><b>Subject:</b> Thursday delivery window</span></div>
+        <div class="mailbody" id="mb"><p>Hi Avery,</p><p>Your order is set for Thursday between 9 and 11 AM. Reply here if that window changes.</p><p>Thanks,</p><div id="sigOut"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>Why it holds up in Outlook</h2>
+  <p class="sub">The usual reasons a signature breaks, and what this one does about each.</p>
+  <div class="notes">
+    <div><b>Logo stacks on top of the text</b>Layout uses table cells with cellpadding and cellspacing at 0, never div or float, so the logo stays beside the details.</div>
+    <div><b>Blurry logo in classic Outlook</b>The image file is four times the shown size, scaled down with both a width attribute and a style width.</div>
+    <div><b>Buttons turn into plain links</b>Each button is a colored table cell with padding, which classic Outlook draws. Rounded corners show where the app supports them.</div>
+    <div><b>Big gaps between lines</b>Font sizes and line heights are set in pixels on every cell, with no empty paragraphs for spacing.</div>
+    <div><b>Images blocked</b>Every image has alt text, and all details are real text, so the signature still reads with pictures off.</div>
+    <div><b>Phone app strips it</b>The Outlook app for iPhone and Android uses a plain-text signature by default, so a matching text version is included.</div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>Install it</h2>
+  <p class="sub">Copy the signature with the blue button first. Image addresses must be public https links, such as your website.</p>
+  <div class="steps">
+    <div><b>New Outlook or Outlook on the web</b>Settings, then Accounts, then Signatures. Add a new signature, paste, save, and pick it as the default.</div>
+    <div><b>Classic Outlook for Windows</b>File, Options, Mail, Signatures. Add a new one and paste. For an exact copy of the code, save the .htm file in the Signatures folder.</div>
+    <div><b>Outlook phone app</b>Settings, then Signature. Paste the plain-text version.</div>
+    <div><b>Changing it later</b>Open this page, change the field, copy again and paste over the old signature. The layout never changes.</div>
+  </div>
+</section>
+
+<section class="files">
+  <h2>Files in this sample</h2>
+  <p class="sub">The same files a client receives at handover.</p>
+  <div class="flist">
+    <a class="fcard" href="signature.htm" download><span class="ext">HTM</span><div><b>signature.htm</b><span>Finished signature with EDIT notes beside each field.</span></div></a>
+    <a class="fcard" href="signature.txt" download><span class="ext">TXT</span><div><b>signature.txt</b><span>Plain-text version for the Outlook phone app.</span></div></a>
+    <a class="fcard" href="img/cedar-ridge-logo.png" download><span class="ext">PNG</span><div><b>cedar-ridge-logo.png</b><span>288 px logo with a clear background, shown at 72 px.</span></div></a>
+  </div>
+</section>
+
+</main>
+<footer class="sfoot"><div class="wrap">© 2026 Rozie Built · Robert “Rozie” Rosado, Microsoft 365 and Power Platform developer · roziebuilt.com<br>“Cedar Ridge Supply Co.” and every name, number and address in this sample are made up for demonstration.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1900)}
+</script>
+<script>
+/* Signature builder core: used by the page and by the build script. Output has no script, SVG or embedded images. */
+var SIG_DEFAULTS={name:"Jordan Ellis",title:"Operations Manager",company:"Cedar Ridge Supply Co.",logo:"https://roziebuilt.com/samples/email-signature/img/cedar-ridge-logo.png",address:"1450 Timberline Way, Suite 200, Bend, OR",phone:"(555) 010-0142",mobile:"",email:"jordan.ellis@example.com",webText:"cedarridge.example",webUrl:"https://www.example.com/",showButtons:true,b1Text:"Book a call",b1Url:"https://www.example.com/book",b2Text:"Request a quote",b2Url:"https://www.example.com/quote",accent:"#2f6b4f",showDisclaimer:false,disclaimer:"This message and any attachments are intended only for the named recipient. If you received it by mistake, please let the sender know and delete it."};
+function sigEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function sigUrl(u){u=String(u||"").trim();return /^(https?:\/\/|mailto:|tel:)/i.test(u)?u:(u?"https://"+u.replace(/^\/+/,""):"")}
+function sigColor(c){return /^#[0-9a-f]{6}$/i.test(c||"")?c.toLowerCase():"#2f6b4f"}
+function sigTel(p){return "tel:"+String(p||"").replace(/[^0-9+]/g,"")}
+function buildSig(c,opt){
+  c=Object.assign({},SIG_DEFAULTS,c||{});opt=opt||{};
+  var A=sigColor(c.accent),F="font-family:Arial,Helvetica,sans-serif;",
+      T="font-size:13px;line-height:19px;color:#4a5160;"+F,
+      L="color:"+A+";text-decoration:none;",
+      logo=opt.logoSrc?opt.logoSrc(c.logo):c.logo, h=[], lines=[];
+  h.push('<!-- Signature built by Rozie Built (roziebuilt.com). Change only the text after each EDIT note. -->');
+  h.push('<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;'+F+'">');
+  h.push('<tr>');
+  if(c.logo){
+    h.push('<td valign="top" width="88" style="vertical-align:top;width:88px;padding:2px 16px 0 0;">');
+    h.push('<!-- EDIT logo: public https image, square, 288 x 288 px or larger -->');
+    h.push('<img src="'+sigEsc(sigUrl(logo))+'" width="72" height="72" alt="'+sigEsc(c.company)+'" style="display:block;width:72px;height:72px;border:0;outline:none;">');
+    h.push('</td>');
+    h.push('<td valign="top" width="2" bgcolor="'+A+'" style="width:2px;background-color:'+A+';font-size:1px;line-height:1px;">&nbsp;</td>');
+  }
+  h.push('<td valign="top" style="vertical-align:top;padding:0 0 0 '+(c.logo?16:0)+'px;">');
+  h.push('<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">');
+  h.push('<!-- EDIT name -->');
+  h.push('<tr><td style="font-size:16px;line-height:21px;font-weight:bold;color:#1b1d21;padding:0 0 1px 0;'+F+'">'+sigEsc(c.name)+'</td></tr>');
+  h.push('<!-- EDIT job title and company -->');
+  var tc=[c.title,c.company].filter(Boolean).map(sigEsc).join('<span style="color:'+A+';">&nbsp;&nbsp;|&nbsp;&nbsp;</span>');
+  if(tc)h.push('<tr><td style="font-size:13px;line-height:19px;color:#4a5160;padding:0 0 8px 0;'+F+'">'+tc+'</td></tr>');
+  var ph=[];
+  if(c.phone)ph.push('<span style="color:'+A+';font-weight:bold;">Office</span>&nbsp;<a href="'+sigEsc(sigTel(c.phone))+'" style="color:#4a5160;text-decoration:none;">'+sigEsc(c.phone)+'</a>');
+  if(c.mobile)ph.push('<span style="color:'+A+';font-weight:bold;">Mobile</span>&nbsp;<a href="'+sigEsc(sigTel(c.mobile))+'" style="color:#4a5160;text-decoration:none;">'+sigEsc(c.mobile)+'</a>');
+  if(ph.length)lines.push(['phone numbers',ph.join('&nbsp;&nbsp;&nbsp;')]);
+  if(c.email)lines.push(['email','<a href="mailto:'+sigEsc(c.email)+'" style="'+L+'">'+sigEsc(c.email)+'</a>']);
+  if(c.webText||c.webUrl)lines.push(['website','<a href="'+sigEsc(sigUrl(c.webUrl||c.webText))+'" style="'+L+'">'+sigEsc(c.webText||c.webUrl)+'</a>']);
+  if(c.address)lines.push(['address',sigEsc(c.address)]);
+  lines.forEach(function(l){h.push('<!-- EDIT '+l[0]+' -->');h.push('<tr><td style="'+T+'">'+l[1]+'</td></tr>')});
+  var b1=c.showButtons&&c.b1Text&&c.b1Url, b2=c.showButtons&&c.b2Text&&c.b2Url;
+  if(b1||b2){
+    h.push('<tr><td style="padding:12px 0 0 0;">');
+    h.push('<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;"><tr>');
+    if(b1){h.push('<!-- EDIT button 1 text and link -->');
+      h.push('<td bgcolor="'+A+'" style="background-color:'+A+';border:1px solid '+A+';border-radius:4px;padding:7px 14px;"><a href="'+sigEsc(sigUrl(c.b1Url))+'" style="font-size:13px;line-height:16px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block;'+F+'">'+sigEsc(c.b1Text)+'</a></td>');}
+    if(b1&&b2)h.push('<td width="8" style="width:8px;font-size:1px;line-height:1px;">&nbsp;</td>');
+    if(b2){h.push('<!-- EDIT button 2 text and link -->');
+      h.push('<td bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid '+A+';border-radius:4px;padding:7px 14px;"><a href="'+sigEsc(sigUrl(c.b2Url))+'" style="font-size:13px;line-height:16px;font-weight:bold;color:'+A+';text-decoration:none;display:inline-block;'+F+'">'+sigEsc(c.b2Text)+'</a></td>');}
+    h.push('</tr></table></td></tr>');
+  }
+  h.push('</table></td></tr></table>');
+  if(c.showDisclaimer&&c.disclaimer){
+    h.push('<!-- EDIT confidentiality line -->');
+    h.push('<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr><td style="padding:12px 0 0 0;font-size:11px;line-height:15px;color:#6b7280;max-width:480px;width:480px;'+F+'">'+sigEsc(c.disclaimer)+'</td></tr></table>');
+  }
+  return h.join("\n");
+}
+function buildSigText(c){
+  c=Object.assign({},SIG_DEFAULTS,c||{});var o=[];
+  if(c.name)o.push(c.name);
+  var tc=[c.title,c.company].filter(Boolean).join(" | ");if(tc)o.push(tc);
+  if(c.phone)o.push("Office "+c.phone);if(c.mobile)o.push("Mobile "+c.mobile);
+  if(c.email)o.push(c.email);if(c.webText||c.webUrl)o.push(c.webText||c.webUrl);
+  if(c.address)o.push(c.address);
+  if(c.showButtons){if(c.b1Text&&c.b1Url)o.push(c.b1Text+": "+sigUrl(c.b1Url));if(c.b2Text&&c.b2Url)o.push(c.b2Text+": "+sigUrl(c.b2Url));}
+  if(c.showDisclaimer&&c.disclaimer)o.push("",c.disclaimer);
+  return o.join("\n");
+}
+function buildSigFile(c){
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Email signature</title>\n</head>\n<body style="margin:0;padding:16px;background:#ffffff;">\n'+buildSig(c)+'\n</body>\n</html>\n';
+}
+if(typeof module!=="undefined")module.exports={SIG_DEFAULTS:SIG_DEFAULTS,buildSig:buildSig,buildSigText:buildSigText,buildSigFile:buildSigFile};
+
+</script>
+<script>
+(function(){
+var f=document.getElementById('f'),out=document.getElementById('sigOut'),pane=document.getElementById('pane'),mb=document.getElementById('mb'),view='desk';
+var SW=['#2f6b4f','#0f6cbd','#8a3b12','#5b3fa0','#1b1d21'],accent=SIG_DEFAULTS.accent;
+var PREFIX='https://roziebuilt.com/samples/email-signature/';
+function logoSrc(u){return (location.hostname!=='roziebuilt.com'&&u.indexOf(PREFIX)===0)?u.slice(PREFIX.length):u}
+function cfg(){var c={accent:accent};Array.prototype.forEach.call(f.elements,function(e){if(!e.name)return;c[e.name]=e.type==='checkbox'?e.checked:e.value.trim()});return c}
+function sw(){var box=document.getElementById('sw');box.innerHTML='';SW.forEach(function(col){var b=document.createElement('button');b.type='button';b.style.background=col;b.title=col;b.setAttribute('aria-label','Brand color '+col);if(col===accent)b.className='on';b.onclick=function(){accent=col;sw();render()};box.appendChild(b)});var i=document.createElement('input');i.type='color';i.value=accent;i.title='Pick any color';i.setAttribute('aria-label','Pick any brand color');i.oninput=function(){accent=i.value;render()};i.onchange=function(){sw()};box.appendChild(i)}
+function render(){var c=cfg();
+  if(view==='plain'){mb.innerHTML='';var p=document.createElement('div');p.className='plain';p.textContent=buildSigText(c);mb.appendChild(p);out=null;return}
+  if(!document.getElementById('sigOut')){mb.innerHTML='<p>Hi Avery,</p><p>Your order is set for Thursday between 9 and 11 AM. Reply here if that window changes.</p><p>Thanks,</p><div id="sigOut"></div>'}
+  out=document.getElementById('sigOut');out.innerHTML=buildSig(c,{logoSrc:logoSrc});}
+f.addEventListener('input',render);f.addEventListener('change',render);
+document.getElementById('views').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;view=b.dataset.v;Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});pane.classList.toggle('phone',view==='phone');mb.innerHTML='';render()});
+function fallbackCopy(html,text){var d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0';if(html){d.innerHTML=html}else{d.textContent=text}document.body.appendChild(d);var r=document.createRange();r.selectNodeContents(d);var s=getSelection();s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}s.removeAllRanges();d.remove();return ok}
+function copyRich(){var c=cfg(),html=buildSig(c),text=buildSigText(c);
+  if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]).then(function(){toast('Signature copied. Paste it into Outlook.')},function(){toast(fallbackCopy(html)?'Signature copied. Paste it into Outlook.':'Copy was blocked. Use Download .htm instead.')})}
+  else toast(fallbackCopy(html)?'Signature copied. Paste it into Outlook.':'Copy was blocked. Use Download .htm instead.')}
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg)},function(){toast(fallbackCopy(null,t)?msg:'Copy was blocked.')})}else toast(fallbackCopy(null,t)?msg:'Copy was blocked.')}
+document.getElementById('copyRich').onclick=function(){if(view==='plain'){copyText(buildSigText(cfg()),'Plain-text signature copied.')}else copyRich()};
+document.getElementById('copyHtml').onclick=function(){copyText(buildSig(cfg()),'HTML code copied.')};
+document.getElementById('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildSigFile(cfg())],{type:'text/html'}));a.download=(cfg().name||'signature').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()+'-signature.htm';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Signature file downloaded.')};
+document.getElementById('reset').onclick=function(){f.reset();accent=SIG_DEFAULTS.accent;sw();render();toast('Back to the sample details.')};
+sw();render();
+})();
+
+</script>
+
+</body>
+</html>

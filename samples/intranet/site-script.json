@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+    {
+      "verb": "applyTheme",
+      "themeName": "Cedar Ridge Green"
+    },
+    {
+      "verb": "setRegionalSettings",
+      "timeZone": 13,
+      "locale": 1033,
+      "sortOrder": 25,
+      "hourFormat": "12"
+    },
+    {
+      "verb": "setSiteExternalSharingCapability",
+      "capability": "Disabled"
+    },
+    {
+      "verb": "createSPList",
+      "listName": "Announcements",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Short notices shown on the home page"
+        },
+        {
+          "verb": "addSPField",
+          "fieldType": "DateTime",
+          "displayName": "Show until",
+          "internalName": "ShowUntil",
+          "isRequired": false,
+          "addToDefaultView": true
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{6b1e0c3a-7a2c-4c1e-9a54-3f1d2e8b7c01}\" Type=\"Choice\" DisplayName=\"Audience\" Name=\"AnnAudience\" Format=\"Dropdown\"><Default>Everyone</Default><CHOICES><CHOICE>Everyone</CHOICE><CHOICE>Warehouse</CHOICE><CHOICE>Office</CHOICE></CHOICES></Field>"
+        }
+      ]
+    },
+    {
+      "verb": "createSPList",
+      "listName": "Policies",
+      "templateType": 101,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Company policies and handbooks"
+        },
+        {
+          "verb": "addSPFieldXml",
+          "schemaXml": "<Field ID=\"{6b1e0c3a-7a2c-4c1e-9a54-3f1d2e8b7c02}\" Type=\"Choice\" DisplayName=\"Policy area\" Name=\"PolicyArea\" Format=\"Dropdown\"><CHOICES><CHOICE>HR</CHOICE><CHOICE>Safety</CHOICE><CHOICE>IT</CHOICE><CHOICE>Finance</CHOICE></CHOICES></Field>"
+        },
+        {
+          "verb": "addSPField",
+          "fieldType": "DateTime",
+          "displayName": "Review date",
+          "internalName": "ReviewDate",
+          "isRequired": false,
+          "addToDefaultView": true
+        }
+      ]
+    },
+    {
+      "verb": "createSPList",
+      "listName": "Quick Links",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setDescription",
+          "description": "Links for the home page, managed by the comms team"
+        },
+        {
+          "verb": "addSPField",
+          "fieldType": "Text",
+          "displayName": "Link address",
+          "internalName": "LinkAddress",
+          "isRequired": true,
+          "addToDefaultView": true
+        }
+      ]
+    },
+    {
+      "verb": "addNavLink",
+      "url": "/SitePages/News.aspx",
+      "displayName": "News",
+      "isWebRelative": true
+    },
+    {
+      "verb": "addNavLink",
+      "url": "/Policies",
+      "displayName": "Policies",
+      "isWebRelative": true
+    },
+    {
+      "verb": "addNavLink",
+      "url": "/SitePages/Help.aspx",
+      "displayName": "Help",
+      "isWebRelative": true
+    }
+  ],
+  "bindata": {},
+  "version": 1
+}
